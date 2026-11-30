@@ -3,7 +3,6 @@ import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tender/config/di/di.dart';
 import 'package:tender/core/internet_checker/internet_checker.dart';
-import 'package:tender/features/main_container/domain/di/di.dart';
 import 'package:tender/features/profile/data/data_source/current_user_data_source.dart';
 import 'package:tender/features/profile/data/data_source/profile_remote_data_source.dart';
 import 'package:tender/features/profile/data/repository/current_user_repository.dart';
@@ -64,7 +63,6 @@ initProfileRequest() {
 
 initProfile() {
   initProfileRequest();
-  disposeMainContainer();
   if (!Get.isRegistered<ProfileController>()) {
     Get.put<ProfileController>(ProfileController());
   }

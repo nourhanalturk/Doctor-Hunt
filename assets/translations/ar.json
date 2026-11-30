@@ -258,5 +258,12 @@
   "ar": "العربية",
   "description": "الوصف",
   "diseaseName": "اسم المرض",
-  "reportDate": "تاريخ التقرير"
+  "reportDate": "تاريخ التقرير",
+  "saveChanges": "حفظ التغييرات",
+  "profilePhoto": "صورة الملف الشخصي",
+  "changePhoto": "اضغط لتغيير الصورة",
+  "selectDateOfBirth": "يرجى اختيار تاريخ الميلاد",
+  "patientInfoSubtitle": "ملفك الشخصي وسجلك الطبي",
+  "noRecordsYet": "لا توجد سجلات طبية بعد",
+  "tapRecordHint": "اضغط على أي سجل لعرض تفاصيله"
 }

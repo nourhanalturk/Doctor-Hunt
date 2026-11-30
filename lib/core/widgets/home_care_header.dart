@@ -1,8 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:tender/core/resources/manager_colors.dart';
+import 'package:tender/core/resources/manager_font_size.dart';
 import 'package:tender/core/resources/manager_fonts.dart';
+import 'package:tender/core/resources/manager_height.dart';
+import 'package:tender/core/resources/manager_icon_size.dart';
 import 'package:tender/core/resources/manager_images.dart';
+import 'package:tender/core/resources/manager_radius.dart';
 import 'package:tender/core/resources/manager_strings.dart';
 import 'package:tender/core/resources/manager_styles.dart';
+import 'package:tender/core/resources/manager_width.dart';
 import 'package:tender/core/widgets/home_doctor_art.dart';
 
 class HomeCareHeader extends StatelessWidget {
@@ -12,6 +18,7 @@ class HomeCareHeader extends StatelessWidget {
     required this.userImage,
     required this.onProfileTap,
     this.searchPanel,
+    this.onMenuTap,
   });
 
   final String userName;
@@ -19,36 +26,76 @@ class HomeCareHeader extends StatelessWidget {
   final VoidCallback onProfileTap;
   final Widget? searchPanel;
 
+  /// Shown only when the home screen lives inside the sliding menu container.
+  final VoidCallback? onMenuTap;
+
   @override
   Widget build(BuildContext context) {
     return Stack(
       clipBehavior: Clip.none,
       children: [
         ClipRRect(
-          borderRadius: const BorderRadius.only(
-            bottomLeft: Radius.circular(28),
-            bottomRight: Radius.circular(28),
+          borderRadius: BorderRadius.only(
+            bottomLeft: Radius.circular(ManagerRadius.r28),
+            bottomRight: Radius.circular(ManagerRadius.r28),
           ),
           child: Container(
-            height: 186,
+            height: ManagerHeight.h186,
             width: double.infinity,
             decoration: const BoxDecoration(
               gradient: LinearGradient(
                 begin: AlignmentDirectional.topEnd,
                 end: AlignmentDirectional.bottomStart,
                 colors: [
-                  Color(0xFF9CE0C0),
-                  Color(0xFFE6F7EE),
+                  ManagerColors.mintLight,
+                  ManagerColors.mintMist,
                 ],
               ),
             ),
             child: Stack(
               children: [
                 const HomeHeaderWaves(),
+                if (onMenuTap != null)
+                  PositionedDirectional(
+                    start: ManagerWidth.w16,
+                    top: ManagerHeight.h16,
+                    child: InkWell(
+                      onTap: onMenuTap,
+                      borderRadius: BorderRadius.circular(ManagerRadius.r999),
+                      child: Container(
+                        width: ManagerWidth.w42,
+                        height: ManagerHeight.h42,
+                        decoration: BoxDecoration(
+                          shape: BoxShape.circle,
+                          color: ManagerColors.glassWhite,
+                          border: Border.all(
+                            color: ManagerColors.glassWhiteBorder,
+                            width: ManagerWidth.w1,
+                          ),
+                          boxShadow: [
+                            BoxShadow(
+                              color: ManagerColors.mintShadow,
+                              blurRadius: ManagerHeight.h10,
+                              offset: Offset(
+                                ManagerWidth.w0,
+                                ManagerHeight.h4,
+                              ),
+                            ),
+                          ],
+                        ),
+                        child: Icon(
+                          Icons.menu_rounded,
+                          size: ManagerIconSize.s20,
+                          color: ManagerColors.mintInk,
+                        ),
+                      ),
+                    ),
+                  ),
                 PositionedDirectional(
-                  start: 20,
-                  end: 110,
-                  top: 24,
+                  start:
+                      onMenuTap != null ? ManagerWidth.w68 : ManagerWidth.w20,
+                  end: ManagerWidth.w110,
+                  top: ManagerHeight.h24,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     mainAxisSize: MainAxisSize.min,
@@ -58,22 +105,22 @@ class HomeCareHeader extends StatelessWidget {
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: getMediumTextStyle(
-                          fontSize: 15,
-                          color: const Color(0xFF227350),
+                          fontSize: ManagerFontSize.s15,
+                          color: ManagerColors.mintText,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
-                      const SizedBox(height: 6),
+                      SizedBox(height: ManagerHeight.h6),
                       Text(
                         ManagerStrings.findYourDoctor,
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
                           fontFamily: ManagerFontFamily.fontFamily,
-                          fontSize: 30,
+                          fontSize: ManagerFontSize.s30,
                           height: 1.15,
                           fontWeight: FontWeight.w900,
-                          color: const Color(0xFF154734),
+                          color: ManagerColors.mintInk,
                           overflow: TextOverflow.ellipsis,
                         ),
                       ),
@@ -81,33 +128,36 @@ class HomeCareHeader extends StatelessWidget {
                   ),
                 ),
                 PositionedDirectional(
-                  end: 20,
-                  top: 0,
-                  bottom: 0,
+                  end: ManagerWidth.w20,
+                  top: ManagerHeight.h0,
+                  bottom: ManagerHeight.h0,
                   child: Center(
                     child: InkWell(
                       onTap: onProfileTap,
-                      borderRadius: BorderRadius.circular(999),
+                      borderRadius: BorderRadius.circular(ManagerRadius.r999),
                       child: Container(
-                        padding: const EdgeInsets.all(3),
+                        padding: EdgeInsets.all(ManagerWidth.w3),
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
                           border: Border.all(
-                            color: const Color(0xD9FFFFFF),
-                            width: 3,
+                            color: ManagerColors.glassWhiteBorder,
+                            width: ManagerWidth.w3,
                           ),
-                          boxShadow: const [
+                          boxShadow: [
                             BoxShadow(
-                              color: Color(0x1F154734),
-                              blurRadius: 16,
-                              offset: Offset(0, 6),
+                              color: ManagerColors.mintShadow,
+                              blurRadius: ManagerHeight.h16,
+                              offset: Offset(
+                                ManagerWidth.w0,
+                                ManagerHeight.h6,
+                              ),
                             ),
                           ],
                         ),
                         child: ClipOval(
                           child: SizedBox(
-                            width: 76,
-                            height: 76,
+                            width: ManagerWidth.w76,
+                            height: ManagerHeight.h76,
                             child: userImage.isEmpty
                                 ? Image.asset(
                                     ManagerImages.defaultDoctorImage,
@@ -116,7 +166,7 @@ class HomeCareHeader extends StatelessWidget {
                                 : Image.network(
                                     userImage,
                                     fit: BoxFit.cover,
-                                    cacheWidth: 240,
+                                    cacheWidth: ManagerWidth.w240.toInt(),
                                     errorBuilder: (_, __, ___) => Image.asset(
                                       ManagerImages.defaultDoctorImage,
                                       fit: BoxFit.cover,
@@ -134,9 +184,9 @@ class HomeCareHeader extends StatelessWidget {
         ),
         if (searchPanel != null)
           Positioned(
-            left: 20,
-            right: 20,
-            bottom: -28,
+            left: ManagerWidth.w20,
+            right: ManagerWidth.w20,
+            bottom: -ManagerHeight.h28,
             child: searchPanel!,
           ),
       ],

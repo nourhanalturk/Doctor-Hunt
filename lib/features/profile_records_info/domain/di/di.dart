@@ -3,7 +3,6 @@ import 'package:get_it/get_it.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tender/config/di/di.dart';
 import 'package:tender/core/internet_checker/internet_checker.dart';
-import 'package:tender/features/home/domain/di/di.dart';
 import 'package:tender/features/profile_records_info/data/data_source/current_user_data_source.dart';
 import 'package:tender/features/profile_records_info/data/data_source/patient_records_remote_data_source.dart';
 import 'package:tender/features/profile_records_info/data/repository/current_user_repository.dart';

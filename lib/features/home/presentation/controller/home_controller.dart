@@ -13,6 +13,7 @@ import 'package:tender/core/storage/local/app_settings_prefs.dart';
 import 'package:tender/features/home/domain/usecase/get_patient_full_name_usecase.dart';
 import 'package:tender/features/home/domain/usecase/home_usecase.dart';
 import 'package:tender/features/home/domain/usecase/sign_out_usecase.dart';
+import 'package:tender/features/main_container/presentation/controller/main_container_controller.dart';
 import '../../../../core/enums/section_enum.dart';
 import '../../../../core/error_handler/failure.dart';
 import '../../../../core/error_handler/server_failure.dart';
@@ -30,6 +31,13 @@ class HomeController extends GetxController {
 
   onSearchButtonClearPressed() {
     searchController.text = '';
+  }
+
+  /// The sliding menu belongs to MainContainerView; this guard keeps the
+  /// standalone home route safe when that container is not registered.
+  void toggleMenu() {
+    if (!Get.isRegistered<MainContainerController>()) return;
+    Get.find<MainContainerController>().toggleMenu();
   }
 
   List<CategoriesModel> categories = [

@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:tender/core/resources/manager_colors.dart';
+import 'package:tender/core/resources/manager_font_size.dart';
 import 'package:tender/core/resources/manager_fonts.dart';
+import 'package:tender/core/resources/manager_height.dart';
+import 'package:tender/core/resources/manager_icon_size.dart';
+import 'package:tender/core/resources/manager_radius.dart';
+import 'package:tender/core/resources/manager_width.dart';
 
 class ModernActionButton extends StatelessWidget {
   const ModernActionButton({
@@ -10,8 +16,9 @@ class ModernActionButton extends StatelessWidget {
     this.filled = true,
     this.enabled = true,
     this.expanded = true,
-    this.height = 50,
-    this.fontSize = 14,
+    this.height = ManagerHeight.h50,
+    this.fontSize = ManagerFontSize.s14,
+    this.isLoading = false,
   });
 
   final String label;
@@ -22,10 +29,12 @@ class ModernActionButton extends StatelessWidget {
   final bool expanded;
   final double height;
   final double fontSize;
+  final bool isLoading;
 
   @override
   Widget build(BuildContext context) {
-    final VoidCallback? action = enabled ? onPressed : null;
+    final bool showSpinner = isLoading;
+    final VoidCallback? action = enabled && !showSpinner ? onPressed : null;
 
     return SizedBox(
       width: expanded ? double.infinity : null,
@@ -34,63 +43,85 @@ class ModernActionButton extends StatelessWidget {
         color: Colors.transparent,
         child: InkWell(
           onTap: action,
-          borderRadius: BorderRadius.circular(999),
+          borderRadius: BorderRadius.circular(ManagerRadius.r999),
           child: Container(
-            padding: const EdgeInsets.symmetric(horizontal: 12),
+            padding: const EdgeInsets.symmetric(horizontal: ManagerWidth.w12),
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(999),
+              borderRadius: BorderRadius.circular(ManagerRadius.r999),
               gradient: filled && enabled
                   ? const LinearGradient(
                       begin: AlignmentDirectional.topStart,
                       end: AlignmentDirectional.bottomEnd,
-                      colors: [Color(0xFF168A57), Color(0xFF32A577)],
+                      colors: [
+                        ManagerColors.mintPrimary,
+                        ManagerColors.mintPrimaryLight,
+                      ],
                     )
                   : null,
               color: filled
-                  ? (enabled ? null : const Color(0xFFB9C9C1))
-                  : const Color(0xB3FFFFFF),
+                  ? (enabled ? null : ManagerColors.mintDisabled)
+                  : ManagerColors.glassWhiteStrong,
               border: filled
                   ? null
-                  : Border.all(color: const Color(0xFF9CE0C0), width: 1.3),
+                  : Border.all(
+                      color: ManagerColors.mintLight,
+                      width: ManagerWidth.w1_3,
+                    ),
               boxShadow: filled && enabled
                   ? const [
                       BoxShadow(
-                        color: Color(0x33168A57),
-                        blurRadius: 14,
-                        offset: Offset(0, 6),
+                        color: ManagerColors.mintShadowStrong,
+                        blurRadius: ManagerHeight.h14,
+                        offset: Offset(ManagerWidth.w0, ManagerHeight.h6),
                       ),
                     ]
                   : const [],
             ),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              mainAxisSize: expanded ? MainAxisSize.max : MainAxisSize.min,
-              children: [
-                // Flexible keeps long labels (e.g. "Chat with doctor") from
-                // overflowing when two buttons share one row.
-                Flexible(
-                  child: Text(
-                    label,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: TextStyle(
-                      fontFamily: ManagerFontFamily.fontFamily,
-                      fontSize: fontSize,
-                      fontWeight: FontWeight.w800,
-                      color: filled ? Colors.white : const Color(0xFF168A57),
+            child: showSpinner
+                ? Center(
+                    child: SizedBox(
+                      width: ManagerIconSize.s20,
+                      height: ManagerIconSize.s20,
+                      child: CircularProgressIndicator(
+                        strokeWidth: ManagerWidth.w2,
+                        color: filled ? Colors.white : ManagerColors.mintPrimary,
+                      ),
                     ),
+                  )
+                : Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    mainAxisSize:
+                        expanded ? MainAxisSize.max : MainAxisSize.min,
+                    children: [
+                      // Flexible keeps long labels from overflowing when two
+                      // buttons share one row.
+                      Flexible(
+                        child: Text(
+                          label,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontFamily: ManagerFontFamily.fontFamily,
+                            fontSize: fontSize,
+                            fontWeight: FontWeight.w800,
+                            color: filled
+                                ? ManagerColors.white
+                                : ManagerColors.mintPrimary,
+                          ),
+                        ),
+                      ),
+                      if (icon != null) ...[
+                        const SizedBox(width: ManagerWidth.w6),
+                        Icon(
+                          icon,
+                          size: ManagerIconSize.s16,
+                          color: filled
+                              ? ManagerColors.white
+                              : ManagerColors.mintPrimary,
+                        ),
+                      ],
+                    ],
                   ),
-                ),
-                if (icon != null) ...[
-                  const SizedBox(width: 6),
-                  Icon(
-                    icon,
-                    size: 16,
-                    color: filled ? Colors.white : const Color(0xFF168A57),
-                  ),
-                ],
-              ],
-            ),
           ),
         ),
       ),

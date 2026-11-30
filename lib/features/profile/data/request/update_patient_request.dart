@@ -13,9 +13,14 @@ class UpdatePatientRequest {
     required this.imageUrl,
   });
 
+  /// Only include fields that actually have a value. Sending an empty string
+  /// would overwrite the existing patient data when the user changes just the
+  /// profile photo.
   Map<String, dynamic> toJson() => {
-        SupabaseFieldsConstants.fullName: name,
-        SupabaseFieldsConstants.contactNumber: contactNumber,
-        SupabaseFieldsConstants.profileImageUrl: imageUrl,
+        if (name.trim().isNotEmpty) SupabaseFieldsConstants.fullName: name.trim(),
+        if (contactNumber.trim().isNotEmpty)
+          SupabaseFieldsConstants.contactNumber: contactNumber.trim(),
+        if (imageUrl.trim().isNotEmpty)
+          SupabaseFieldsConstants.profileImageUrl: imageUrl.trim(),
       };
 }

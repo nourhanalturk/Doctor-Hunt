@@ -506,6 +506,13 @@ class ManagerStrings {
   static String get couldNotLoadDoctor => tr('couldNotLoadDoctor');
   static String get slotSyncError => tr('slotSyncError');
   static String get patientPhoto => tr('patientPhoto');
+  static String get saveChanges => tr('saveChanges');
+  static String get profilePhoto => tr('profilePhoto');
+  static String get changePhoto => tr('changePhoto');
+  static String get selectDateOfBirth => tr('selectDateOfBirth');
+  static String get patientInfoSubtitle => tr('patientInfoSubtitle');
+  static String get noRecordsYet => tr('noRecordsYet');
+  static String get tapRecordHint => tr('tapRecordHint');
 
 
 

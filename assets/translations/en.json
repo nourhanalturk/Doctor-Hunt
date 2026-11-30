@@ -258,5 +258,12 @@
   "ar": "Arabic",
   "description": "Description",
   "diseaseName": "Disease name",
-  "reportDate": "Report date"
+  "reportDate": "Report date",
+  "saveChanges": "Save changes",
+  "profilePhoto": "Profile photo",
+  "changePhoto": "Tap to change photo",
+  "selectDateOfBirth": "Please select your date of birth",
+  "patientInfoSubtitle": "Your profile and medical history",
+  "noRecordsYet": "No medical records yet",
+  "tapRecordHint": "Tap a record to view its details"
 }

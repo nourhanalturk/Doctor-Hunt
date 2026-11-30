@@ -46,6 +46,7 @@ class HomeView extends StatelessWidget {
                   userName: controller.userName,
                   userImage: controller.userImage,
                   onProfileTap: controller.navigateToProfileInfo,
+                  onMenuTap: controller.toggleMenu,
                   searchPanel: HomeSearchPanel(
                     controller: controller.searchController,
                     onChanged: (_) => controller.update(),
@@ -66,7 +67,7 @@ class HomeView extends StatelessWidget {
                           : Text(
                               ManagerStrings.noContent,
                               style: const TextStyle(
-                                color: const Color(0xFF7E8A86),
+                                color: ManagerColors.mutedText,
                                 fontSize: 14,
                               ),
                             ),
@@ -154,7 +155,7 @@ class _SearchResults extends StatelessWidget {
           child: Text(
             ManagerStrings.noContent,
             style: const TextStyle(
-              color: const Color(0xFF7E8A86),
+              color: ManagerColors.mutedText,
               fontSize: 14,
             ),
           ),
