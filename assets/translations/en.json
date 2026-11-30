@@ -265,5 +265,14 @@
   "selectDateOfBirth": "Please select your date of birth",
   "patientInfoSubtitle": "Your profile and medical history",
   "noRecordsYet": "No medical records yet",
-  "tapRecordHint": "Tap a record to view its details"
+  "tapRecordHint": "Tap a record to view its details",
+  "myDoctorsSubtitle": "Doctors you have visited, all in one place",
+  "noMyDoctors": "You have not visited any doctor yet",
+  "myDoctor": "Your doctor",
+  "medicalRecordsSubtitle": "Keep your health history in one place",
+  "medicineOrdersSubtitle": "Guides and help for your medicine orders",
+  "settingsSubtitle": "Manage your account and preferences",
+  "noSearchResults": "No results found",
+  "recordFieldsRequired": "Please add the disease name and report date",
+  "clearSearch": "Clear search"
 }

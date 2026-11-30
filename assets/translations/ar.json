@@ -265,5 +265,14 @@
   "selectDateOfBirth": "يرجى اختيار تاريخ الميلاد",
   "patientInfoSubtitle": "ملفك الشخصي وسجلك الطبي",
   "noRecordsYet": "لا توجد سجلات طبية بعد",
-  "tapRecordHint": "اضغط على أي سجل لعرض تفاصيله"
+  "tapRecordHint": "اضغط على أي سجل لعرض تفاصيله",
+  "myDoctorsSubtitle": "الأطباء الذين زرتهم، كلهم في مكان واحد",
+  "noMyDoctors": "لم تزر أي طبيب بعد",
+  "myDoctor": "طبيبك",
+  "medicalRecordsSubtitle": "احتفظ بتاريخك الصحي في مكان واحد",
+  "medicineOrdersSubtitle": "أدلة ومساعدة لطلبات الأدوية",
+  "settingsSubtitle": "إدارة حسابك وتفضيلاتك",
+  "noSearchResults": "لا توجد نتائج",
+  "recordFieldsRequired": "يرجى إدخال اسم المرض وتاريخ التقرير",
+  "clearSearch": "مسح البحث"
 }

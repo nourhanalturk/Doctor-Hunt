@@ -1,60 +1,57 @@
-import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:get/get.dart';
+import 'package:tender/core/resources/manager_colors.dart';
 import 'package:tender/core/resources/manager_font_size.dart';
+import 'package:tender/core/resources/manager_fonts.dart';
 import 'package:tender/core/resources/manager_height.dart';
-import 'package:tender/core/resources/manager_styles.dart';
-
-import '../../../../../core/resources/manager_colors.dart';
-import '../../../../../core/resources/manager_opacity.dart';
-import '../../../../../core/resources/manager_radius.dart';
-import '../../../../../core/resources/manager_width.dart';
+import 'package:tender/core/resources/manager_icon_size.dart';
+import 'package:tender/core/resources/manager_width.dart';
+import 'package:tender/core/widgets/glass_card.dart';
 
 Widget medicineItem({required String imagePath, required String title}) {
-  var size = MediaQuery.of(Get.context!).size;
-
-  return Container(
-    height: size.height * ManagerOpacity.op0_12,
-    width: size.width * ManagerOpacity.op0_45,
-    decoration: BoxDecoration(
-      color: ManagerColors.white,
-      borderRadius: BorderRadius.circular(
-        ManagerRadius.r12,
-      ),
+  return GlassCard(
+    margin: const EdgeInsets.symmetric(
+      horizontal: ManagerWidth.w8,
+      vertical: ManagerHeight.h6,
     ),
-    child: Padding(
-      padding: EdgeInsets.all(
-        ManagerWidth.w10,
-      ),
+    padding: const EdgeInsets.all(ManagerWidth.w12),
+    child: SizedBox(
+      height: ManagerHeight.h170,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Container(
-            height: size.height * ManagerOpacity.op0_13,
-            width: size.width * ManagerOpacity.op0_3,
-            decoration: BoxDecoration(
+            width: ManagerWidth.w90,
+            height: ManagerHeight.h90,
+            decoration: const BoxDecoration(
               shape: BoxShape.circle,
-              color: ManagerColors.primaryColor.withOpacity(
-                ManagerOpacity.op0_2,
-              ),
+              color: ManagerColors.mintMist,
             ),
             child: Padding(
-              padding: EdgeInsets.all(
-                ManagerWidth.w30,
+              padding: const EdgeInsets.all(ManagerWidth.w20),
+              child: SvgPicture.asset(
+                imagePath,
+                placeholderBuilder: (_) => const Icon(
+                  Icons.medical_services_outlined,
+                  size: ManagerIconSize.s40,
+                  color: ManagerColors.mintPrimary,
+                ),
               ),
-              child: SvgPicture.asset(imagePath),
             ),
           ),
-          SizedBox(
-            height:ManagerHeight.h6,
-          ),
+          const SizedBox(height: ManagerHeight.h16),
           Text(
             title,
-            style: getBoldTextStyle(
-              fontSize: ManagerFontSize.s16,
-              color: ManagerColors.blueBell,
-            ),
+            maxLines: 3,
+            overflow: TextOverflow.ellipsis,
             textAlign: TextAlign.center,
-          )
+            style: TextStyle(
+              fontFamily: ManagerFontFamily.fontFamily,
+              fontSize: ManagerFontSize.s14,
+              fontWeight: FontWeight.w700,
+              color: ManagerColors.mintInk,
+            ),
+          ),
         ],
       ),
     ),

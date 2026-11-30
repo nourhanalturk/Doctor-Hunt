@@ -105,6 +105,7 @@ class ManagerHeight {
   static const double h100 = 100.0;
   static const double h140 = 140.0;
   static const double h150 = 150.0;
+  static const double h170 = 170.0;
   static const double h186 = 186.0;
   static const double h200 = 200.0;
   static const double h250 = 250.0;

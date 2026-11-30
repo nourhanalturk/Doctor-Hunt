@@ -9,12 +9,16 @@ class ModernTextField extends StatelessWidget {
     required this.label,
     required this.icon,
     this.keyboardType = TextInputType.text,
+    this.onChanged,
+    this.suffix,
   });
 
   final TextEditingController controller;
   final String label;
   final IconData icon;
   final TextInputType keyboardType;
+  final ValueChanged<String>? onChanged;
+  final Widget? suffix;
 
   @override
   Widget build(BuildContext context) {
@@ -26,6 +30,7 @@ class ModernTextField extends StatelessWidget {
       child: TextField(
         controller: controller,
         keyboardType: keyboardType,
+        onChanged: onChanged,
         style: TextStyle(
           fontFamily: ManagerFontFamily.fontFamily,
           fontSize: 14.5,
@@ -36,6 +41,7 @@ class ModernTextField extends StatelessWidget {
           enabledBorder: InputBorder.none,
           focusedBorder: InputBorder.none,
           prefixIcon: Icon(icon, size: 19, color: const Color(0xFF168A57)),
+          suffixIcon: suffix,
           hintText: label,
           hintStyle: TextStyle(
             fontFamily: ManagerFontFamily.fontFamily,

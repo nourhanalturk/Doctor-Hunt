@@ -7,5 +7,7 @@ class SharedPrefsConstants {
   static const String patientUid = "patientUid";
   static const String patientName = "patientName";
   static const String patientImage = "patientImage";
+  static const String textMessages = "textMessages";
+  static const String phoneCalls = "phoneCalls";
 
 }

@@ -488,6 +488,15 @@ class ManagerStrings {
   static String get viewDetails => tr('viewDetails');
   static String get favoriteDoctorsSubtitle => tr('favoriteDoctorsSubtitle');
   static String get doctors => tr('doctors');
+  static String get myDoctorsSubtitle => tr('myDoctorsSubtitle');
+  static String get noMyDoctors => tr('noMyDoctors');
+  static String get myDoctor => tr('myDoctor');
+  static String get medicalRecordsSubtitle => tr('medicalRecordsSubtitle');
+  static String get medicineOrdersSubtitle => tr('medicineOrdersSubtitle');
+  static String get settingsSubtitle => tr('settingsSubtitle');
+  static String get noSearchResults => tr('noSearchResults');
+  static String get recordFieldsRequired => tr('recordFieldsRequired');
+  static String get clearSearch => tr('clearSearch');
   static String get startConversation => tr('startConversation');
   static String get typeYourMessage => tr('typeYourMessage');
   static String get online => tr('online');

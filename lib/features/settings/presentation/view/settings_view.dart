@@ -1,223 +1,211 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:tender/core/resources/manager_colors.dart';
 import 'package:tender/core/resources/manager_font_size.dart';
+import 'package:tender/core/resources/manager_fonts.dart';
 import 'package:tender/core/resources/manager_height.dart';
 import 'package:tender/core/resources/manager_icon_size.dart';
-import 'package:tender/core/resources/manager_icons.dart';
-import 'package:tender/core/resources/manager_images.dart';
 import 'package:tender/core/resources/manager_opacity.dart';
 import 'package:tender/core/resources/manager_strings.dart';
 import 'package:tender/core/resources/manager_width.dart';
-import 'package:tender/core/widgets/custom_app_bar.dart';
-import 'package:tender/core/widgets/icon_container.dart';
+import 'package:tender/core/widgets/glass_card.dart';
 import 'package:tender/core/widgets/main_background.dart';
-import 'package:tender/core/widgets/more_options_item.dart';
-import 'package:tender/core/widgets/settings_item.dart';
+import 'package:tender/core/widgets/modern_care_header.dart';
+import 'package:tender/core/widgets/modern_settings_tile.dart';
 import 'package:tender/features/settings/presentation/controller/settings_controller.dart';
-
-import '../../../../core/resources/manager_colors.dart';
 
 class SettingsView extends StatelessWidget {
   const SettingsView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    var size = MediaQuery.of(context).size;
-    return AppScaffold(body: GetBuilder<SettingsController>(
-      builder: (controller) {
-        return Padding(
-          padding: EdgeInsets.all(
-            ManagerHeight.h14,
-          ),
-          child: ListView(
+    return AppScaffold(
+      body: GetBuilder<SettingsController>(
+        builder: (controller) {
+          return ListView(
+            padding: const EdgeInsets.only(bottom: ManagerHeight.h100),
             children: [
-              customAppBar(
-                appBarTitle: ManagerStrings.settings,
+              ModernCareHeader(
+                icon: Icons.settings_outlined,
+                title: ManagerStrings.settings,
+                subtitle: ManagerStrings.settingsSubtitle,
+                countLabel: controller.language,
               ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_03,
-              ),
-              Text(
-                ManagerStrings.accountSettings,
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: ManagerColors.blueBell,
-                  fontSize: ManagerFontSize.s20,
-                ),
-              ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
-              ),
-              settingsItem(
+              const SizedBox(height: ManagerHeight.h22),
+              modernSettingsSectionTitle(ManagerStrings.accountSettings),
+              modernSettingsTile(
+                icon: Icons.lock_outline_rounded,
                 color: ManagerColors.redColor,
-                imagePath: ManagerImages.lockIcon,
                 title: ManagerStrings.changePassword,
-                onPressed: () {},
+                onTap: controller.openAccount,
               ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
-              ),
-              settingsItem(
-                color: ManagerColors.green,
-                imagePath: ManagerImages.timerNotificationIcon,
+              modernSettingsTile(
+                icon: Icons.notifications_none_rounded,
+                color: ManagerColors.mintPrimary,
                 title: ManagerStrings.notifications,
-                onPressed: () {},
+                onTap: controller.toggleNotificationSettings,
+                trailing: Icon(
+                  controller.showNotificationSettings
+                      ? Icons.expand_less_rounded
+                      : Icons.expand_more_rounded,
+                  size: ManagerIconSize.s20,
+                  color: ManagerColors.mintPrimary,
+                ),
               ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
-              ),
-              settingsItem(
+              if (controller.showNotificationSettings)
+                GlassCard(
+                  margin: const EdgeInsets.symmetric(
+                    horizontal: ManagerWidth.w20,
+                    vertical: ManagerHeight.h5,
+                  ),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: ManagerWidth.w16,
+                    vertical: ManagerHeight.h8,
+                  ),
+                  child: Column(
+                    children: [
+                      _switchRow(
+                        label: ManagerStrings.textMessages,
+                        value: controller.textMessagesValue,
+                        onChanged: controller.onTextMessagesValueChanged,
+                      ),
+                      _switchRow(
+                        label: ManagerStrings.phoneCalls,
+                        value: controller.phoneCallsValue,
+                        onChanged: controller.onPhoneCallsValueChanged,
+                      ),
+                    ],
+                  ),
+                ),
+              modernSettingsTile(
+                icon: Icons.bar_chart_rounded,
                 color: ManagerColors.babyBlue,
-                imagePath: ManagerImages.statisticsIcon,
                 title: ManagerStrings.statistics,
-                onPressed: () {},
+                onTap: controller.openHealthSummary,
               ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
-              ),
-              settingsItem(
+              modernSettingsTile(
+                icon: Icons.info_outline_rounded,
                 color: ManagerColors.orange,
-                imagePath: ManagerImages.aboutUsIcon,
                 title: ManagerStrings.aboutUs,
-                onPressed: () {},
+                onTap: controller.openAbout,
               ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_03,
-              ),
-              Text(
-                ManagerStrings.moreOptions,
-                style: TextStyle(
-                  fontWeight: FontWeight.bold,
-                  color: ManagerColors.blueBell,
-                  fontSize: ManagerFontSize.s20,
-                ),
-              ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_03,
-              ),
-              moreOptions(
-                title: ManagerStrings.textMessages,
-                widget: Switch(
-                  value: controller.textMessagesValue,
-                  onChanged: (value) {
-                    controller.onTextMessagesValueChanged();
-                  },
-                  activeColor: ManagerColors.white,
-                  activeTrackColor: ManagerColors.primaryColor,
-                ),
-              ),
-              moreOptions(
-                title: ManagerStrings.phoneCalls,
-                widget: Switch(
-                  value: controller.phoneCallsValue,
-                  onChanged: (value) {
-                    controller.onPhoneCallsValueChanged();
-                  },
-                  activeColor: ManagerColors.white,
-                  activeTrackColor: ManagerColors.primaryColor,
-                ),
-              ),
-              moreOptions(
+              modernSettingsSectionTitle(ManagerStrings.moreOptions),
+              modernSettingsTile(
+                icon: Icons.language_rounded,
+                color: ManagerColors.mintPrimary,
                 title: ManagerStrings.languages,
-                widget: GestureDetector(
-                  onTap: () {
-                    showModalBottomSheet(
-                      useSafeArea: true,
-                      backgroundColor: Colors.white,
-                      context: context,
-                      builder: (context) => SizedBox(
-                        width: MediaQuery.of(context).size.width,
-                        height: MediaQuery.of(context).size.height * 0.2,
-                        child: controller.language == ManagerStrings.english ? TextButton(
-                          onPressed: () {
-                            controller.changeLanguage(ManagerStrings.ar);
-                            controller.getLanguage();
-                          },
-                          child: Text(
-                            ManagerStrings.arabic,
-                          ),
-                        ) : TextButton(
-                          onPressed: () {
-                            controller.changeLanguage(ManagerStrings.en);
-                            controller.getLanguage();
-                          },
-                          child: Text(
-                            ManagerStrings.english,
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                  child: Row(
-                    children: [
-                      Text(
-                        controller.language,
-                        style: TextStyle(
-                          fontSize: ManagerFontSize.s14,
-                          color: ManagerColors.blueBell,
-                        ),
-                      ),
-                      Icon(
-                        ManagerIcons.arrowForwardIos,
-                        color: ManagerColors.blueBell,
-                        size: ManagerIconSize.s20,
-                      )
-                    ],
+                onTap: () => controller.showLanguageOptions(context),
+                trailing: Text(
+                  controller.language,
+                  style: TextStyle(
+                    fontFamily: ManagerFontFamily.fontFamily,
+                    fontSize: ManagerFontSize.s12,
+                    color: ManagerColors.mintPrimary,
                   ),
                 ),
               ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_01,
-              ),
-              moreOptions(
+              _infoTile(
+                icon: Icons.attach_money_rounded,
+                color: ManagerColors.mintPrimaryLight,
                 title: ManagerStrings.currency,
-                widget: GestureDetector(
-                  onTap: () {},
-                  child: Row(
-                    children: [
-                      Text(
-                        '${ManagerStrings.dollarSign}${ManagerStrings.sUsd}',
-                        style: TextStyle(
-                          fontSize: ManagerFontSize.s14,
-                          color: ManagerColors.blueBell,
-                        ),
-                      ),
-                      Icon(
-                        ManagerIcons.arrowForwardIos,
-                        color: ManagerColors.blueBell,
-                        size: ManagerIconSize.s20,
-                      )
-                    ],
-                  ),
-                ),
+                value: '${ManagerStrings.dollarSign}${ManagerStrings.sUsd}',
               ),
-              moreOptions(
+              _infoTile(
+                icon: Icons.link_rounded,
+                color: ManagerColors.mintPrimaryLight,
                 title: ManagerStrings.linkedAccounts,
-                widget: GestureDetector(
-                  onTap: () {},
-                  child: Row(
-                    children: [
-                      Text(
-                        '${ManagerStrings.facebook},${ManagerStrings.google}',
-                        style: TextStyle(
-                          fontSize: ManagerFontSize.s14,
-                          color: ManagerColors.blueBell,
-                        ),
-                      ),
-                      Icon(
-                        ManagerIcons.arrowForwardIos,
-                        color: ManagerColors.blueBell,
-                        size: ManagerIconSize.s20,
-                      )
-                    ],
-                  ),
-                ),
+                value: '${ManagerStrings.facebook}, ${ManagerStrings.google}',
+              ),
+              modernSettingsTile(
+                icon: Icons.logout_rounded,
+                color: ManagerColors.redColor,
+                title: ManagerStrings.logOut,
+                onTap: controller.logOut,
               ),
             ],
+          );
+        },
+      ),
+    );
+  }
+
+  Widget _switchRow({
+    required String label,
+    required bool value,
+    required ValueChanged<bool> onChanged,
+  }) {
+    return Row(
+      children: [
+        Expanded(
+          child: Text(
+            label,
+            style: TextStyle(
+              fontFamily: ManagerFontFamily.fontFamily,
+              fontSize: ManagerFontSize.s13,
+              color: ManagerColors.mintInk,
+            ),
           ),
-        );
-      },
-    ));
+        ),
+        Switch(
+          value: value,
+          onChanged: onChanged,
+          activeThumbColor: ManagerColors.white,
+          activeTrackColor: ManagerColors.mintPrimary,
+        ),
+      ],
+    );
+  }
+
+  Widget _infoTile({
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String value,
+  }) {
+    return GlassCard(
+      margin: const EdgeInsets.symmetric(
+        horizontal: ManagerWidth.w20,
+        vertical: ManagerHeight.h5,
+      ),
+      padding: const EdgeInsets.all(ManagerWidth.w12),
+      child: Row(
+        children: [
+          Container(
+            width: ManagerWidth.w42,
+            height: ManagerHeight.h42,
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              color: color.withValues(alpha: ManagerOpacity.op0_15),
+            ),
+            child: Icon(icon, size: ManagerIconSize.s20, color: color),
+          ),
+          const SizedBox(width: ManagerWidth.w12),
+          Expanded(
+            child: Text(
+              title,
+              style: TextStyle(
+                fontFamily: ManagerFontFamily.fontFamily,
+                fontSize: ManagerFontSize.s14,
+                fontWeight: FontWeight.w700,
+                color: ManagerColors.mintInk,
+              ),
+            ),
+          ),
+          Flexible(
+            child: Text(
+              value,
+              textAlign: TextAlign.end,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontFamily: ManagerFontFamily.fontFamily,
+                fontSize: ManagerFontSize.s12,
+                color: ManagerColors.mutedText,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
   }
 }

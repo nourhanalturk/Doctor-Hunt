@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:tender/core/resources/manager_colors.dart';
 import 'package:tender/core/resources/manager_font_size.dart';
 import 'package:tender/core/resources/manager_fonts.dart';
@@ -16,6 +17,9 @@ class ModernProfileField extends StatelessWidget {
     required this.icon,
     this.keyboardType = TextInputType.text,
     this.suffix,
+    this.maxLines = 1,
+    this.onChanged,
+    this.inputFormatters,
   });
 
   final String label;
@@ -23,6 +27,9 @@ class ModernProfileField extends StatelessWidget {
   final IconData icon;
   final TextInputType keyboardType;
   final Widget? suffix;
+  final int maxLines;
+  final ValueChanged<String>? onChanged;
+  final List<TextInputFormatter>? inputFormatters;
 
   @override
   Widget build(BuildContext context) {
@@ -51,6 +58,9 @@ class ModernProfileField extends StatelessWidget {
           child: TextField(
             controller: controller,
             keyboardType: keyboardType,
+            maxLines: maxLines,
+            onChanged: onChanged,
+            inputFormatters: inputFormatters,
             style: TextStyle(
               fontFamily: ManagerFontFamily.fontFamily,
               fontSize: ManagerFontSize.s14,

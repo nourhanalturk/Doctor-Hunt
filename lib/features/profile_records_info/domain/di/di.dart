@@ -13,7 +13,9 @@ import 'package:tender/features/profile_records_info/domain/usecase/get_patient_
 
 import '../../presentation/controller/profile_records_info_controller.dart';
 
-initProfileRecordsInfo() {
+/// Registers only the shared patient-records data layer, without creating the
+/// profile-details controller. Used by other screens that display records.
+initPatientRecordsData() {
   if (!GetIt.I.isRegistered<CurrentUserDataSource>()) {
     instance.registerLazySingleton<CurrentUserDataSource>(
       () => CurrentUserDataSourceImpl(instance<SupabaseClient>()),
@@ -53,7 +55,10 @@ initProfileRecordsInfo() {
       () => GetPatientRecordsUseCase(instance<PatientRecordsRepository>()),
     );
   }
+}
 
+initProfileRecordsInfo() {
+  initPatientRecordsData();
   if (!Get.isRegistered<ProfileRecordsInfoController>()) {
     Get.put(ProfileRecordsInfoController());
   }

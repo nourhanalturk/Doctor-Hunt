@@ -32,7 +32,9 @@ class MyApp extends StatelessWidget {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       debugShowCheckedModeBanner: dotenv.env[EnvConstants.debug].onNullBool(),
-      locale: localeSettings.defaultLocale,
+      // Follow EasyLocalization's current locale so changing it from Settings
+      // rebuilds the whole app (including directionality) immediately.
+      locale: context.locale,
       onGenerateRoute: RouteGenerator.getRoute,
       initialRoute: Routes.splash,
     );

@@ -1,55 +1,68 @@
 import 'package:flutter/material.dart';
 import 'package:shimmer/shimmer.dart';
+import 'package:tender/core/resources/manager_colors.dart';
+import 'package:tender/core/resources/manager_font_size.dart';
+import 'package:tender/core/resources/manager_fonts.dart';
+import 'package:tender/core/resources/manager_height.dart';
+import 'package:tender/core/resources/manager_radius.dart';
+import 'package:tender/core/resources/manager_strings.dart';
+import 'package:tender/core/resources/manager_width.dart';
+import 'package:tender/core/widgets/glass_card.dart';
 
-import '../../../../core/resources/manager_height.dart';
-import '../../../../core/resources/manager_opacity.dart';
-import '../../../../core/resources/manager_radius.dart';
-import '../../../../core/resources/manager_width.dart';
-import '../../../../core/widgets/custom_app_bar.dart';
-import '../../../../core/resources/manager_strings.dart';
-
+/// Legacy shimmer body kept for callers that still use it. It no longer
+/// creates an InkWell without a Material ancestor (the old custom app bar did).
 class FavoritesShimmerView extends StatelessWidget {
   const FavoritesShimmerView({super.key});
 
   @override
   Widget build(BuildContext context) {
-    final size = MediaQuery.of(context).size;
-
-    return Column(
-      children: [
-        Padding(
-          padding: EdgeInsets.all(ManagerHeight.h20),
-          child: customAppBar(
-            appBarTitle: ManagerStrings.favoriteDoctors,
-          ),
-        ),
-        Expanded(
-          child: GridView.builder(
-            padding: EdgeInsets.all(ManagerWidth.w20),
-            itemCount: 6,
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 2,
-              crossAxisSpacing: ManagerWidth.w10,
-              mainAxisSpacing: ManagerWidth.w10,
-              childAspectRatio: ManagerOpacity.op0_7,
+    return Material(
+      color: ManagerColors.transparent,
+      child: Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(ManagerWidth.w20),
+            child: Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: Text(
+                ManagerStrings.favoriteDoctors,
+                style: TextStyle(
+                  fontFamily: ManagerFontFamily.fontFamily,
+                  fontSize: ManagerFontSize.s22,
+                  fontWeight: FontWeight.w900,
+                  color: ManagerColors.mintInk,
+                ),
+              ),
             ),
-            itemBuilder: (_, __) {
-              return Shimmer.fromColors(
-                baseColor: Colors.grey.shade300,
-                highlightColor: Colors.grey.shade100,
-                child: Container(
-                  width: size.width * ManagerOpacity.op0_8,
-                  height: size.height * ManagerOpacity.op0_4,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(ManagerRadius.r12),
+          ),
+          Expanded(
+            child: GridView.builder(
+              padding: const EdgeInsets.all(ManagerWidth.w20),
+              itemCount: 6,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: ManagerWidth.w10,
+                mainAxisSpacing: ManagerWidth.w10,
+                mainAxisExtent: ManagerHeight.h200,
+              ),
+              itemBuilder: (_, __) => Shimmer.fromColors(
+                baseColor: ManagerColors.mintMist,
+                highlightColor: ManagerColors.white,
+                child: GlassCard(
+                  padding: const EdgeInsets.all(ManagerWidth.w10),
+                  child: Container(
+                    height: ManagerHeight.h94,
+                    decoration: BoxDecoration(
+                      color: ManagerColors.white,
+                      borderRadius: BorderRadius.circular(ManagerRadius.r20),
+                    ),
                   ),
                 ),
-              );
-            },
+              ),
+            ),
           ),
-        )
-      ],
+        ],
+      ),
     );
   }
 }
