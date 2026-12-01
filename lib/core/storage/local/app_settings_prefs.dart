@@ -59,7 +59,10 @@ class AppSettingsPrefs {
   }
 
   Future<void> setLocale(String locale) async {
-    await _sharedPreferences.setString(SharedPrefsConstants.locale, locale);
+    await _sharedPreferences.setString(
+      SharedPrefsConstants.locale,
+      locale.pareWithDefaultLocale(),
+    );
   }
 
   String getLocale() {

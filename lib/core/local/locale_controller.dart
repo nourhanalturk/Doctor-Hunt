@@ -18,11 +18,12 @@ class LocaleController extends GetxController {
     String langCode, [
     BuildContext? context,
   ]) async {
-    final Locale locale = Locale(langCode);
+    final String code = langCode.pareWithDefaultLocale();
+    final Locale locale = Locale(code);
     final BuildContext? ctx = context ?? Get.context;
     final easyLocalization = ctx == null ? null : EasyLocalization.of(ctx);
 
-    await _appSettingsPrefs.setLocale(langCode);
+    await _appSettingsPrefs.setLocale(code);
     if (easyLocalization != null &&
         easyLocalization.supportedLocales.contains(locale)) {
       await easyLocalization.setLocale(locale);

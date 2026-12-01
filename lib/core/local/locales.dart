@@ -1,5 +1,6 @@
 import 'dart:ui';
 
+import 'package:tender/core/extensions/extensions.dart';
 import 'package:tender/core/storage/local/app_settings_prefs.dart';
 
 import '../../config/constants/constants.dart';
@@ -22,5 +23,5 @@ class LocaleSettings {
       )
       .toList();
 
-  Locale get defaultLocale => Locale(prefs.getLocale());
+  Locale get defaultLocale => Locale(prefs.getLocale().pareWithDefaultLocale());
 }

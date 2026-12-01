@@ -13,12 +13,23 @@ extension NonNullString on String? {
 
 /// Non Null Locale to handle the null safety for local(string)
 extension NonNullLocale on String? {
+  /// Normalizes any stored value (including old translated labels such as
+  /// "Arabic"/"العربية") to a real locale code used by the asset files.
   String pareWithDefaultLocale() {
-    if (this == null) {
-      return 'en';
-    } else {
-      return this!;
+    final String value = (this ?? '').trim().toLowerCase();
+    if (value == Constants.arabic ||
+        value == 'arabic' ||
+        value == 'العربية' ||
+        value.startsWith('ar')) {
+      return Constants.arabic;
     }
+    if (value == Constants.english ||
+        value == 'english' ||
+        value == 'الإنجليزية' ||
+        value.startsWith('en')) {
+      return Constants.english;
+    }
+    return Constants.english;
   }
 }
 
