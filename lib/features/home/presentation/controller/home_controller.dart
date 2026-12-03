@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_state_render_dialog/flutter_state_render_dialog.dart';
 import 'package:get/get.dart';
+import 'package:hive_ce/hive.dart';
+import 'package:tender/config/constants/hive_constants.dart';
 import 'package:tender/config/di/di.dart';
 import 'package:tender/core/cache/app_cache.dart';
 import 'package:tender/core/resources/manager_colors.dart';
@@ -70,18 +72,33 @@ class HomeController extends GetxController {
   String errorMessage = '';
   bool isLoading = true;
 
+  Box get _homeBox => Hive.box(HiveConstants.homeBox);
+
+  List<HomeModel> _readCachedHomeSections() {
+    final cached = _homeBox.get(HiveConstants.homeSectionsKey);
+    if (cached is List) {
+      return cached.whereType<HomeModel>().toList();
+    }
+    return <HomeModel>[];
+  }
+
+  Future<void> _cacheHomeSections(List<HomeModel> sections) async {
+    await _homeBox.put(HiveConstants.homeSectionsKey, sections);
+  }
+
   homeRequest() async {
     refreshUserImage();
     isLoading = true;
+    errorMessage = '';
     update();
     HomeUsecase useCase = instance<HomeUsecase>();
     (await useCase.execute()).fold(
       (l) async {
-        isLoading = false;
-        update();
         if (l.message.contains(ManagerStrings.authException) ||
             l.message.contains(ManagerStrings.refreshFailed) ||
             l.message.contains(ManagerStrings.tokenExpired)) {
+          isLoading = false;
+          update();
           dialogRender(
             context: Get.context!,
             stateRenderType: StateRenderType.popUpErrorState,
@@ -92,19 +109,35 @@ class HomeController extends GetxController {
           Get.offAllNamed(Routes.login);
           return;
         }
+
+        final cachedSections = _readCachedHomeSections();
+        if (cachedSections.isNotEmpty) {
+          filterSections(cachedSections);
+          errorMessage = '';
+          isLoading = false;
+          update();
+          return;
+        }
+
+        isLoading = false;
+        errorMessage = _mapFailureToMessage(l);
+        homeSections.clear();
+        popularDoctors.clear();
+        liveDoctors.clear();
+        featuredDoctors.clear();
+        update();
         dialogRender(
           context: Get.context!,
           stateRenderType: StateRenderType.popUpErrorState,
           message: l.message,
           title: '',
         );
-        errorMessage = _mapFailureToMessage(l);
-        update();
-        homeSections.clear();
       },
-      (sections) {
-        isLoading = false;
+      (sections) async {
         filterSections(sections);
+        await _cacheHomeSections(sections);
+        isLoading = false;
+        errorMessage = '';
         update();
       },
     );
