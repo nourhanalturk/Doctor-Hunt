@@ -59,7 +59,10 @@ class AppSettingsPrefs {
   }
 
   Future<void> setLocale(String locale) async {
-    await _sharedPreferences.setString(SharedPrefsConstants.locale, locale);
+    await _sharedPreferences.setString(
+      SharedPrefsConstants.locale,
+      locale.pareWithDefaultLocale(),
+    );
   }
 
   String getLocale() {
@@ -94,4 +97,16 @@ class AppSettingsPrefs {
   String getPatientName() {
     return _sharedPreferences.getString(SharedPrefsConstants.patientName).onNull();
   }
+
+  Future<void> setTextMessagesEnabled(bool value) =>
+      _sharedPreferences.setBool(SharedPrefsConstants.textMessages, value);
+
+  bool getTextMessagesEnabled() =>
+      _sharedPreferences.getBool(SharedPrefsConstants.textMessages) ?? true;
+
+  Future<void> setPhoneCallsEnabled(bool value) =>
+      _sharedPreferences.setBool(SharedPrefsConstants.phoneCalls, value);
+
+  bool getPhoneCallsEnabled() =>
+      _sharedPreferences.getBool(SharedPrefsConstants.phoneCalls) ?? false;
 }

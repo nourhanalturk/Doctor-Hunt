@@ -17,7 +17,11 @@ class FavoritesController extends GetxController {
 
     final result = await useCase.execute(userId);
     result.fold(
-      (failure) => Get.snackbar('Error', failure.message),
+      (failure) {
+        if (Get.context != null) {
+          Get.snackbar('Error', failure.message);
+        }
+      },
       (ids) {
         favoriteIds.clear();
         favoriteIds.addAll(ids);
@@ -44,7 +48,9 @@ class FavoritesController extends GetxController {
       (failure) {
         wasFavorite ? favoriteIds.add(doctorId) : favoriteIds.remove(doctorId);
         update();
-        Get.snackbar('Error', failure.message);
+        if (Get.context != null) {
+          Get.snackbar('Error', failure.message);
+        }
       },
       (_) => null,
     );

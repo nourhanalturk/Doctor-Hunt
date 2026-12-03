@@ -2,7 +2,7 @@ class PatientRecordsModel {
   String? diseaseName;
   String? description;
   String? doctorName;
-  dynamic? reportDate;
+  dynamic reportDate;
   String? medicineNames;
   List<dynamic>? imageUrls;
   String? recordFor;

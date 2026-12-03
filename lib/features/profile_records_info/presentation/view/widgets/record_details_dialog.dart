@@ -1,103 +1,175 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tender/core/extensions/extensions.dart';
+import 'package:tender/core/resources/manager_colors.dart';
+import 'package:tender/core/resources/manager_font_size.dart';
+import 'package:tender/core/resources/manager_fonts.dart';
+import 'package:tender/core/resources/manager_height.dart';
+import 'package:tender/core/resources/manager_icon_size.dart';
+import 'package:tender/core/resources/manager_images.dart';
 import 'package:tender/core/resources/manager_radius.dart';
-
-import '../../../../../core/resources/manager_colors.dart';
-import '../../../../../core/resources/manager_font_size.dart';
-import '../../../../../core/resources/manager_opacity.dart';
-import '../../../../../core/resources/manager_strings.dart';
-import '../../../../../core/resources/manager_styles.dart';
-import '../../../../../core/resources/manager_width.dart';
-import '../../../../../core/widgets/main_button.dart';
+import 'package:tender/core/resources/manager_strings.dart';
+import 'package:tender/core/resources/manager_width.dart';
+import 'package:tender/core/widgets/glass_card.dart';
 
 Widget recordDetailsDialog({
   required String diseaseName,
   required String description,
   required String doctorName,
-  required  reportDate,
+  required String reportDate,
   required String medicineNames,
   required String recordFor,
   String? imagePath,
 }) {
-  var size = MediaQuery.of(Get.context!).size;
   return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-      ),
-      backgroundColor: ManagerColors.white,
-      child: SizedBox(
-        height: size.height * ManagerOpacity.op0_7,
-        width: size.width * ManagerOpacity.op0_7,
-        child: Padding(
-          padding: EdgeInsets.all(
-            ManagerWidth.w20,
+    backgroundColor: ManagerColors.transparent,
+    insetPadding: const EdgeInsets.symmetric(
+      horizontal: ManagerWidth.w20,
+      vertical: ManagerHeight.h24,
+    ),
+    child: GlassCard(
+      margin: EdgeInsets.zero,
+      padding: const EdgeInsets.all(ManagerWidth.w16),
+      borderRadius: ManagerRadius.r28,
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Container(
+                width: ManagerWidth.w42,
+                height: ManagerHeight.h42,
+                decoration: const BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: ManagerColors.mintSurface,
+                ),
+                child: const Icon(
+                  Icons.medical_information_outlined,
+                  size: ManagerIconSize.s20,
+                  color: ManagerColors.mintPrimary,
+                ),
+              ),
+              const SizedBox(width: ManagerWidth.w12),
+              Expanded(
+                child: Text(
+                  diseaseName.isEmpty ? ManagerStrings.patientRecords : diseaseName,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: TextStyle(
+                    fontFamily: ManagerFontFamily.fontFamily,
+                    fontSize: ManagerFontSize.s18,
+                    fontWeight: FontWeight.w900,
+                    color: ManagerColors.mintInk,
+                  ),
+                ),
+              ),
+              InkWell(
+                onTap: Get.back,
+                borderRadius: BorderRadius.circular(ManagerRadius.r999),
+                child: const Padding(
+                  padding: EdgeInsets.all(ManagerWidth.w6),
+                  child: Icon(
+                    Icons.close_rounded,
+                    size: ManagerIconSize.s20,
+                    color: ManagerColors.mutedText,
+                  ),
+                ),
+              ),
+            ],
           ),
+          const SizedBox(height: ManagerHeight.h16),
+          if ((imagePath ?? '').trim().isNotEmpty) ...[
+            ClipRRect(
+              borderRadius: BorderRadius.circular(ManagerRadius.r20),
+              child: Image.network(
+                imagePath!.trim(),
+                height: ManagerHeight.h140,
+                width: double.infinity,
+                fit: BoxFit.cover,
+                errorBuilder: (_, __, ___) => Image.asset(
+                  ManagerImages.defaultDoctorImage,
+                  height: ManagerHeight.h140,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                ),
+              ),
+            ),
+            const SizedBox(height: ManagerHeight.h16),
+          ],
+          _detailRow(
+            icon: Icons.person_outline_rounded,
+            label: ManagerStrings.doctorName,
+            value: doctorName,
+          ),
+          _detailRow(
+            icon: Icons.calendar_today_outlined,
+            label: ManagerStrings.reportDate,
+            value: reportDate,
+          ),
+          _detailRow(
+            icon: Icons.medication_outlined,
+            label: ManagerStrings.medicineNames,
+            value: medicineNames,
+          ),
+          _detailRow(
+            icon: Icons.folder_shared_outlined,
+            label: ManagerStrings.recordFor,
+            value: recordFor,
+          ),
+          _detailRow(
+            icon: Icons.notes_rounded,
+            label: ManagerStrings.description,
+            value: description,
+          ),
+        ],
+      ),
+    ),
+  );
+}
+
+Widget _detailRow({
+  required IconData icon,
+  required String label,
+  required String value,
+}) {
+  return Padding(
+    padding: const EdgeInsets.only(bottom: ManagerHeight.h12),
+    child: Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Icon(
+          icon,
+          size: ManagerIconSize.s18,
+          color: ManagerColors.mintPrimary,
+        ),
+        const SizedBox(width: ManagerWidth.w10),
+        Expanded(
           child: Column(
-            mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
+            mainAxisSize: MainAxisSize.min,
             children: [
               Text(
-                '${ManagerStrings.diseaseName}  \n $diseaseName',
-                style: getBoldTextStyle(
-                  fontSize: ManagerFontSize.s30,
-                  color: ManagerColors.black,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              Text(
-                '${ManagerStrings.doctorName}  \n $doctorName',
-                style: getBoldTextStyle(
-                  fontSize: ManagerFontSize.s30,
-                  color: ManagerColors.black,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_01,
-              ),
-              Text(
-                '${ManagerStrings.description} \n $description',
-                style: getRegularTextStyle(
-                  fontSize: ManagerFontSize.s16,
-                  color: ManagerColors.blueBell,
-                ),
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-              ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
-              ),
-              Text(
-                '${ManagerStrings.medicineNames} \n $medicineNames',
-                style: getRegularTextStyle(
-                  fontSize: ManagerFontSize.s16,
-                  color: ManagerColors.blueBell,
+                label,
+                style: TextStyle(
+                  fontFamily: ManagerFontFamily.fontFamily,
+                  fontSize: ManagerFontSize.s12,
+                  color: ManagerColors.mutedText,
                 ),
               ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
-              ),
+              const SizedBox(height: ManagerHeight.h4),
               Text(
-                '${ManagerStrings.recordFor} \n $recordFor',
-                style: getRegularTextStyle(
-                  fontSize: ManagerFontSize.s16,
-                  color: ManagerColors.blueBell,
-                ),
-              ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
-              ),
-              Text(
-                '${ManagerStrings.reportDate} \n $reportDate',
-                style: getRegularTextStyle(
-                  fontSize: ManagerFontSize.s16,
-                  color: ManagerColors.blueBell,
+                value.isEmpty ? '-' : value,
+                style: TextStyle(
+                  fontFamily: ManagerFontFamily.fontFamily,
+                  fontSize: ManagerFontSize.s14,
+                  fontWeight: FontWeight.w700,
+                  color: ManagerColors.mintInk,
                 ),
               ),
             ],
           ),
         ),
-      ));
+      ],
+    ),
+  );
 }

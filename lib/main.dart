@@ -8,9 +8,18 @@ import 'package:tender/core/extensions/extensions.dart';
 import 'config/constants/env_constants.dart';
 import 'core/local/locale_controller.dart';
 import 'core/local/locales.dart';
+import 'core/storage/local/app_settings_prefs.dart';
 
 void main() async {
   await initModule();
+
+  // Old builds could store translated labels ("Arabic") instead of "ar" in
+  // the shared `locale` key. Normalize it before EasyLocalization reads it,
+  // otherwise it tries to load assets/translations/Arabic.json.
+  final AppSettingsPrefs appPrefs = instance<AppSettingsPrefs>();
+  await appPrefs.setLocale(appPrefs.getLocale());
+  await EasyLocalization.ensureInitialized();
+
   runApp(
     EasyLocalization(
       supportedLocales: localeSettings.locales,
@@ -32,7 +41,9 @@ class MyApp extends StatelessWidget {
       localizationsDelegates: context.localizationDelegates,
       supportedLocales: context.supportedLocales,
       debugShowCheckedModeBanner: dotenv.env[EnvConstants.debug].onNullBool(),
-      locale: localeSettings.defaultLocale,
+      // Follow EasyLocalization's current locale so changing it from Settings
+      // rebuilds the whole app (including directionality) immediately.
+      locale: context.locale,
       onGenerateRoute: RouteGenerator.getRoute,
       initialRoute: Routes.splash,
     );

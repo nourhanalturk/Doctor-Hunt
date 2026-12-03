@@ -150,6 +150,27 @@ Naming conventions in this repo:
 - Report which files you changed and confirm that no controller gained direct
   Supabase access.
 
+### UI resources and widget APIs (hard rules)
+
+- **Never introduce a new inline color literal in a view/widget.** Add a named
+  constant to `lib/core/resources/manager_colors.dart` and reference it as
+  `ManagerColors.<name>`.
+- **Never introduce a new inline number for size/spacing/radius/typography.**
+  Use the matching manager file first:
+  `manager_width.dart`, `manager_height.dart`, `manager_radius.dart`,
+  `manager_font_size.dart`, `manager_icon_size.dart`, `manager_opacity.dart`.
+  If the value does not exist, add it to that file and then use the constant.
+- **Do not change a screen-level widget's public constructor to inject
+  behavior.** For example, do NOT write
+  `HomeView(onMenuTap: controller.toggleMenu)` or add an `onMenuTap` field to
+  `HomeView`. Behavior lives in a controller and is called from the view
+  (`controller.toggleMenu()` through the view's own controller). Only small
+  reusable leaf widgets may take callbacks (the existing `onProfileTap` on
+  `HomeCareHeader` is fine). Changing screen constructors breaks clean code
+  and every route/call site.
+- If you catch yourself adding a callback parameter to a `*View` class, stop
+  and move that call into the view's controller instead.
+
 ---
 
 ## Example: turning a direct Supabase call into a clean use case

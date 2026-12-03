@@ -1,18 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
-import 'package:tender/core/extensions/extensions.dart';
 import 'package:tender/core/resources/manager_colors.dart';
-import 'package:tender/core/resources/manager_icons.dart';
-import 'package:tender/core/resources/manager_opacity.dart';
+import 'package:tender/core/resources/manager_height.dart';
 import 'package:tender/core/resources/manager_strings.dart';
 import 'package:tender/core/resources/manager_width.dart';
-import 'package:tender/core/widgets/custom_app_bar.dart';
 import 'package:tender/core/widgets/main_background.dart';
-import 'package:tender/core/widgets/profile_textField.dart';
-
+import 'package:tender/core/widgets/modern_care_header.dart';
+import 'package:tender/core/widgets/modern_empty_state.dart';
+import 'package:tender/core/widgets/modern_text_field.dart';
+import 'package:tender/features/medicine_orders/presentation/controller/medicine_orders_controller.dart';
 import 'package:tender/features/medicine_orders/presentation/view/widgets/medicine_item.dart';
-
-import '../controller/medicine_orders_controller.dart';
 
 class MedicineOrdersView extends StatelessWidget {
   const MedicineOrdersView({super.key});
@@ -21,58 +18,69 @@ class MedicineOrdersView extends StatelessWidget {
   Widget build(BuildContext context) {
     return GetBuilder<MedicineOrdersController>(
       builder: (controller) {
-        var size = MediaQuery.of(context).size;
         return AppScaffold(
-          body: Padding(
-            padding: EdgeInsets.all(
-              ManagerWidth.w20,
-            ),
-            child: Column(
-              children: [
-                customAppBar(
-                  appBarTitle: ManagerStrings.medicinesOrders,
+          body: ListView(
+            padding: const EdgeInsets.only(bottom: ManagerHeight.h100),
+            children: [
+              ModernCareHeader(
+                icon: Icons.medical_services_outlined,
+                title: ManagerStrings.medicinesOrders,
+                subtitle: ManagerStrings.medicineOrdersSubtitle,
+                countLabel:
+                    '${controller.visibleItems.length} ${ManagerStrings.medicinesOrders}',
+              ),
+              const SizedBox(height: ManagerHeight.h24),
+              Padding(
+                padding: const EdgeInsets.symmetric(
+                  horizontal: ManagerWidth.w20,
                 ),
-                SizedBox(
-                  height: size.height * ManagerOpacity.op0_02,
-                ),
-                profileTextField(
-                  hintText: ManagerStrings.search,
+                child: ModernTextField(
                   controller: controller.search,
-                  prefixIcon: Icon(
-                    ManagerIcons.search,
-                    color: ManagerColors.blueBell,
-                  ),
-                  suffixIcon: IconButton(
-                    onPressed: () {},
-                    icon: Icon(
-                      ManagerIcons.clear,
-                      color: ManagerColors.blueBell,
-                    ),
-                  ),
+                  label: ManagerStrings.search,
+                  icon: Icons.search_rounded,
+                  onChanged: controller.onSearchChanged,
+                  suffix: controller.query.isEmpty
+                      ? null
+                      : IconButton(
+                          onPressed: controller.clearSearch,
+                          icon: const Icon(Icons.close_rounded),
+                          color: ManagerColors.mintPrimary,
+                        ),
                 ),
-                SizedBox(
-                  height: size.height * ManagerOpacity.op0_05,
-                ),
-                Expanded(
-                  child: GridView.builder(
-                    itemCount: controller.items.length,
-                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: 2,
-                      crossAxisSpacing: ManagerWidth.w10,
-                      mainAxisSpacing: ManagerWidth.w10,
-                      childAspectRatio:ManagerOpacity.op0_94,
-                    ),
-                    itemBuilder: (context, index) {
-                      var model = controller.items[index];
-                      return medicineItem(
-                        title: model.title.onNull(),
-                        imagePath: model.imagePath.onNull(),
-                      );
-                    },
-                  ),
+              ),
+              const SizedBox(height: ManagerHeight.h16),
+              if (controller.visibleItems.isEmpty)
+                modernEmptyState(
+                  icon: Icons.search_off_rounded,
+                  title: ManagerStrings.noSearchResults,
+                  subtitle: ManagerStrings.medicineOrdersSubtitle,
+                  buttonText: ManagerStrings.clearSearch,
+                  buttonIcon: Icons.close_rounded,
+                  onPressed: controller.clearSearch,
                 )
-              ],
-            ),
+              else
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: ManagerWidth.w12,
+                  ),
+                  itemCount: controller.visibleItems.length,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: ManagerWidth.w8,
+                    mainAxisSpacing: ManagerHeight.h8,
+                    mainAxisExtent: ManagerHeight.h200,
+                  ),
+                  itemBuilder: (_, index) {
+                    final model = controller.visibleItems[index];
+                    return medicineItem(
+                      title: model.title ?? '',
+                      imagePath: model.imagePath ?? '',
+                    );
+                  },
+                ),
+            ],
           ),
         );
       },

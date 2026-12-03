@@ -11,6 +11,7 @@ import '../../core/internet_checker/internet_checker.dart';
 import '../../core/network/app_api.dart';
 import '../../core/network/dio_factory.dart';
 import '../../core/notifications/notification_permission.dart';
+import '../../core/service/hive_service.dart';
 import '../../core/service/notifications_service.dart';
 import '../constants/constants.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
@@ -23,9 +24,12 @@ final supabase = Supabase.instance.client;
 initModule() async {
   WidgetsFlutterBinding.ensureInitialized();
   await dotenv.load(fileName: '.env');
+  await HiveService.instance.initHive();
 
   final SharedPreferences sharedPrefs = await SharedPreferences.getInstance();
   // sharedPrefs.clear();
+
+
 
   await Supabase.initialize(
     url: Constants.supaBaseUrl,

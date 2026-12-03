@@ -18,21 +18,31 @@ class MyDoctorsRemoteDataSourceImpl implements MyDoctorsRemoteDataSource {
 
   @override
   Future<List<DoctorIdsResponse>> getDoctorIds() async {
-    final patientId = client.auth.currentUser!.id;
+    final String? patientId = client.auth.currentUser?.id;
+    if (patientId == null || patientId.isEmpty) return const [];
+
     final response = await client
         .from(SupabaseTableConstants.appointments)
         .select(SupabaseFieldsConstants.doctorId)
         .eq(SupabaseFieldsConstants.patientId, patientId);
 
-    return response.map((e) => DoctorIdsResponse.fromJson(e)).toList();
+    return response
+        .map((e) => DoctorIdsResponse.fromJson(e))
+        .where((e) => e.doctorId != null)
+        .toList();
   }
 
   @override
   Future<List<MyDoctorsResponse>> getDoctorDetails(List<int> doctorIds) async {
+    if (doctorIds.isEmpty) return const [];
+
     final response = await client
         .from(SupabaseTableConstants.homeData)
         .select(
-            '${SupabaseFieldsConstants.name}, ${SupabaseFieldsConstants.image}')
+          '${SupabaseFieldsConstants.id}, '
+          '${SupabaseFieldsConstants.name}, '
+          '${SupabaseFieldsConstants.image}',
+        )
         .inFilter(SupabaseFieldsConstants.id, doctorIds);
 
     return response.map((e) => MyDoctorsResponse.fromJson(e)).toList();

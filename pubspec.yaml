@@ -38,7 +38,7 @@ dependencies:
   shared_preferences: ^2.2.1
   get_it: ^7.6.4
   lottie: ^2.6.0
-  retrofit_generator: ^7.0.8
+  retrofit_generator: ^9.2.0
   retrofit: ^4.0.1
   toast: ^0.3.0
   json_annotation: ^4.9.0
@@ -64,6 +64,8 @@ dependencies:
   timezone: ^0.10.1
   flutter_timezone: ^3.0.1
   permission_handler: ^12.0.0+1
+  hive_ce: ^2.24.0
+  hive_ce_flutter: ^2.6.0
 
 
 
@@ -83,6 +85,7 @@ dev_dependencies:
   flutter_lints: ^4.0.0
   build_runner: ^2.3.3
   json_serializable: ^6.6.1
+  hive_ce_generator: ^1.8.0
 
 
 # For information on the generic Dart part of this file, see the

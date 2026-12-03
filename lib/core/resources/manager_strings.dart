@@ -477,6 +477,7 @@ class ManagerStrings {
   static String get hereWhereYouCanSeeAllYourBookingAppointments => tr('hereWhereYouCanSeeAllYourBookingAppointments');
   static String get profileInfo => tr('profileInfo');
   static String get patientRecords => tr('patientRecords');
+  static String get appointmentPending => tr('appointmentPending');
   static String get chatWithYourDoctorsHere => tr('chatWithYourDoctorsHere');
   static String get myAppointments => tr('myAppointments');
 
@@ -485,6 +486,42 @@ class ManagerStrings {
   static String get findDoctors => tr('findDoctors');
   static String get upcomingAppointments => tr('upcomingAppointments');
   static String get viewDetails => tr('viewDetails');
+  static String get favoriteDoctorsSubtitle => tr('favoriteDoctorsSubtitle');
+  static String get doctors => tr('doctors');
+  static String get myDoctorsSubtitle => tr('myDoctorsSubtitle');
+  static String get noMyDoctors => tr('noMyDoctors');
+  static String get myDoctor => tr('myDoctor');
+  static String get medicalRecordsSubtitle => tr('medicalRecordsSubtitle');
+  static String get medicineOrdersSubtitle => tr('medicineOrdersSubtitle');
+  static String get settingsSubtitle => tr('settingsSubtitle');
+  static String get noSearchResults => tr('noSearchResults');
+  static String get recordFieldsRequired => tr('recordFieldsRequired');
+  static String get clearSearch => tr('clearSearch');
+  static String get startConversation => tr('startConversation');
+  static String get typeYourMessage => tr('typeYourMessage');
+  static String get online => tr('online');
+  static String get doctorDetailsSubtitle => tr('doctorDetailsSubtitle');
+  static String get clinicLocation => tr('clinicLocation');
+  static String get chatWithDoctor => tr('chatWithDoctor');
+  static String get yourDetails => tr('yourDetails');
+  static String get dateAndTime => tr('dateAndTime');
+  static String get chooseDate => tr('chooseDate');
+  static String get chooseTime => tr('chooseTime');
+  static String get patientNameRequired => tr('patientNameRequired');
+  static String get contactNumberRequired => tr('contactNumberRequired');
+  static String get invalidContactNumber => tr('invalidContactNumber');
+  static String get pleaseLoginFirst => tr('pleaseLoginFirst');
+  static String get retry => tr('retry');
+  static String get couldNotLoadDoctor => tr('couldNotLoadDoctor');
+  static String get slotSyncError => tr('slotSyncError');
+  static String get patientPhoto => tr('patientPhoto');
+  static String get saveChanges => tr('saveChanges');
+  static String get profilePhoto => tr('profilePhoto');
+  static String get changePhoto => tr('changePhoto');
+  static String get selectDateOfBirth => tr('selectDateOfBirth');
+  static String get patientInfoSubtitle => tr('patientInfoSubtitle');
+  static String get noRecordsYet => tr('noRecordsYet');
+  static String get tapRecordHint => tr('tapRecordHint');
 
 
 

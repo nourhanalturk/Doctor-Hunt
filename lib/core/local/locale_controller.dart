@@ -6,26 +6,38 @@ import 'package:tender/core/extensions/extensions.dart';
 import '../../config/di/di.dart';
 import '../storage/local/app_settings_prefs.dart';
 
-String translationPath= 'assets/translations';
+String translationPath = 'assets/translations';
+
 class LocaleController extends GetxController {
   Locale? locale;
   final AppSettingsPrefs _appSettingsPrefs = instance<AppSettingsPrefs>();
 
-  BuildContext context = Get.context!;
+  /// Changes the app locale everywhere. [langCode] must be a real locale code
+  /// (`en` or `ar`), never a translated label such as "Arabic"/"العربية".
+  Future<void> changeLanguage(
+    String langCode, [
+    BuildContext? context,
+  ]) async {
+    final String code = langCode.pareWithDefaultLocale();
+    final Locale locale = Locale(code);
+    final BuildContext? ctx = context ?? Get.context;
+    final easyLocalization = ctx == null ? null : EasyLocalization.of(ctx);
 
-  changeLanguage(String langCode) {
-    Locale locale = Locale(langCode);
-    _appSettingsPrefs.setLocale(
-      langCode,
-    );
-    EasyLocalization.of(context)!.setLocale(Locale(langCode));
+    await _appSettingsPrefs.setLocale(code);
+    if (easyLocalization != null &&
+        easyLocalization.supportedLocales.contains(locale)) {
+      await easyLocalization.setLocale(locale);
+    }
+
+    this.locale = locale;
     Get.updateLocale(locale);
   }
 
   @override
   void onInit() {
     super.onInit();
-    final appLocale = _appSettingsPrefs.getLocale().pareWithDefaultLocale();
+    final String appLocale =
+        _appSettingsPrefs.getLocale().pareWithDefaultLocale();
     locale = _getLocaleFromString(appLocale);
   }
 
@@ -33,10 +45,8 @@ class LocaleController extends GetxController {
     switch (appLocale) {
       case 'ar':
         return const Locale('ar');
-      case 'en':
-        return const Locale('en');
       default:
-        return Locale(Get.deviceLocale!.languageCode);
+        return const Locale('en');
     }
   }
 }

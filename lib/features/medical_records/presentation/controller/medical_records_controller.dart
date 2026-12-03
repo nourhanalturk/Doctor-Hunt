@@ -1,5 +1,6 @@
 import 'dart:io';
-import 'package:flutter/cupertino.dart';
+
+import 'package:flutter/material.dart';
 import 'package:flutter_state_render_dialog/flutter_state_render_dialog.dart';
 import 'package:get/get.dart';
 import 'package:image_picker/image_picker.dart';
@@ -10,152 +11,260 @@ import 'package:tender/core/storage/local/app_settings_prefs.dart';
 import 'package:tender/features/medical_records/data/request/add_medical_record_request.dart';
 import 'package:tender/features/medical_records/domain/usecase/add_medical_record_usecase.dart';
 import 'package:tender/features/medical_records/domain/usecase/upload_record_image_usecase.dart';
-
-import '../../../../core/validator/validator.dart';
+import 'package:tender/features/profile_records_info/domain/di/di.dart' as records_di;
+import 'package:tender/features/profile_records_info/domain/model/patient_records_model.dart';
+import 'package:tender/features/profile_records_info/domain/usecase/get_current_user_id_usecase.dart'
+    as records_user;
+import 'package:tender/features/profile_records_info/domain/usecase/get_patient_records_usecase.dart'
+    as records_use;
 
 class MedicalRecordsController extends GetxController {
-  List medicalRecords = [];
-  AppSettingsPrefs prefs = instance<AppSettingsPrefs>();
+  final AppSettingsPrefs prefs = instance<AppSettingsPrefs>();
 
-  TextEditingController patientNameController = TextEditingController();
-  TextEditingController diseaseNameController = TextEditingController();
-  TextEditingController description = TextEditingController();
-  TextEditingController doctorName = TextEditingController();
-  TextEditingController medicineNames = TextEditingController();
-  TextEditingController dateController = TextEditingController();
+  List<PatientRecordsModel> medicalRecords = [];
+  bool isLoading = false;
+  String? errorMessage;
 
-  List<String> imageUrl = [];
-  FieldValidator validator = FieldValidator();
+  final TextEditingController patientNameController = TextEditingController();
+  final TextEditingController diseaseNameController = TextEditingController();
+  final TextEditingController description = TextEditingController();
+  final TextEditingController doctorName = TextEditingController();
+  final TextEditingController medicineNames = TextEditingController();
+  final TextEditingController dateController = TextEditingController();
 
-  List<XFile>? selectedImage = [];
+  final List<String> imageUrl = [];
+  final List<XFile> selectedImage = [];
 
-  String? patientName;
-
+  String patientName = '';
   int selectedRecordIndex = 0;
 
-  changeSelectedRecordType(int index) {
+  bool isUploadingImage = false;
+  String? uploadError;
+  bool isSaving = false;
+
+  void changeSelectedRecordType(int index) {
     selectedRecordIndex = index;
     update();
   }
 
-  changePatientName() {
-    patientName = patientNameController.text;
+  void changePatientName() {
+    patientName = patientNameController.text.trim();
     update();
   }
 
-  onTakePhotoPressed(int index) async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? image = await picker.pickImage(source: ImageSource.camera);
-    if (image == null) return;
-    selectedImage?.add(image);
-    File imageFile = File(image.path);
-    uploadImage(imageFile);
+  Future<void> retry() => loadRecords();
+
+  void onBack() => Get.back();
+
+  Future<void> loadRecords() async {
+    if (isLoading) return;
+
+    isLoading = true;
+    errorMessage = null;
     update();
-    if (index == 0) {
+
+    records_di.initPatientRecordsData();
+
+    final userIdResult =
+        await instance<records_user.GetCurrentUserIdUseCase>().execute();
+    final String? userId = userIdResult.fold(
+      (failure) => null,
+      (id) => id,
+    );
+
+    if (userId == null || userId.isEmpty) {
+      errorMessage = ManagerStrings.pleaseLoginFirst;
+      isLoading = false;
+      update();
+      return;
+    }
+
+    final result = await instance<records_use.GetPatientRecordsUseCase>().execute(
+      userId,
+    );
+    result.fold(
+      (failure) {
+        errorMessage = failure.message;
+        medicalRecords = [];
+      },
+      (value) {
+        errorMessage = null;
+        medicalRecords = value;
+      },
+    );
+
+    isLoading = false;
+    update();
+  }
+
+  Future<void> onTakePhotoPressed(int index) async {
+    await _pickAndUpload(
+      ImageSource.camera,
+      navigateToAddRecord: index == 0,
+    );
+  }
+
+  Future<void> onUploadFromGalleryPressed({
+    bool navigateToAddRecord = false,
+  }) async {
+    await _pickAndUpload(
+      ImageSource.gallery,
+      navigateToAddRecord: navigateToAddRecord,
+    );
+  }
+
+  Future<void> _pickAndUpload(
+    ImageSource source, {
+    required bool navigateToAddRecord,
+  }) async {
+    uploadError = null;
+    update();
+
+    final XFile? image = await ImagePicker().pickImage(source: source);
+    if (image == null) return; // cancelled by the user
+
+    final bool uploaded = await uploadImage(File(image.path));
+    if (!uploaded) return;
+
+    selectedImage.add(image);
+    if (navigateToAddRecord) {
       Get.toNamed(Routes.addRecord);
     }
   }
 
-  onUploadFromGalleryPressed() async {
-    final ImagePicker picker = ImagePicker();
-    final XFile? image = await picker.pickImage(source: ImageSource.gallery);
-    if (image == null) return;
-    selectedImage?.add(image);
+  /// Kept for the old bottom-sheet caller. File picking needs a package this
+  /// app does not depend on, so the option is no longer offered in the UI.
+  void onUploadFilePressed() {}
 
-    final imageFile = File(image.path);
-    await uploadImage(imageFile);
+  Future<bool> uploadImage(File image) async {
+    if (isUploadingImage) return false;
+
+    isUploadingImage = true;
+    uploadError = null;
     update();
-  }
-
-  uploadImage(File image) async {
-    dialogRender(
-      context: Get.context!,
-      stateRenderType: StateRenderType.popUpLoadingState,
-      message: ManagerStrings.uploadingImage,
-      title: '',
-    );
 
     final result = await instance<UploadRecordImageUseCase>().execute(image);
+    bool uploaded = false;
     result.fold(
       (failure) {
-        if (failure.message == ManagerStrings.noInternetConnection) return;
-
-        dialogRender(
-          context: Get.context!,
-          stateRenderType: StateRenderType.popUpErrorState,
-          message: '${ManagerStrings.failed} ${failure.message}',
-          title: '',
-        );
+        uploadError = failure.message;
       },
       (uploadedImage) {
         imageUrl.add(uploadedImage.url);
-        Get.toNamed(Routes.addRecord);
+        uploaded = true;
       },
     );
+
+    isUploadingImage = false;
+    update();
+    return uploaded;
   }
 
-  onUploadFilePressed() async {}
+  Future<void> addRecord() async {
+    if (isSaving) return;
 
-  addRecord() async {
+    final String disease = diseaseNameController.text.trim();
+    final String date = dateController.text.trim();
+    if (disease.isEmpty || date.isEmpty) {
+      errorMessage = ManagerStrings.recordFieldsRequired;
+      update();
+      return;
+    }
+
+    isSaving = true;
+    errorMessage = null;
+    update();
+
+    final String recordFor = patientNameController.text.trim().isEmpty
+        ? prefs.getPatientName()
+        : patientNameController.text.trim();
+
     final result = await instance<AddMedicalRecordUseCase>().execute(
       AddMedicalRecordRequest(
-        recordFor: patientNameController.text,
-        diseaseName: diseaseNameController.text,
-        description: description.text,
-        doctorName: doctorName.text,
-        medicineNames: medicineNames.text,
-        reportDate: convertDateToPostgresFormat(dateController.text),
+        recordFor: recordFor,
+        diseaseName: disease,
+        description: description.text.trim(),
+        doctorName: doctorName.text.trim(),
+        medicineNames: medicineNames.text.trim(),
+        reportDate: convertDateToPostgresFormat(date),
         imageUrls: imageUrl,
       ),
     );
 
     result.fold(
       (failure) {
-        if (failure.message == ManagerStrings.noInternetConnection) {
-          dialogRender(
-            context: Get.context!,
-            stateRenderType: StateRenderType.popUpErrorState,
-            message: ManagerStrings.noInternetConnection,
-            title: '',
-          );
-          return;
-        }
-
-        dialogRender(
-          context: Get.context!,
-          stateRenderType: StateRenderType.popUpErrorState,
-          message: '${ManagerStrings.failed} ${failure.message}',
-          title: '',
-        );
+        errorMessage = failure.message;
+        isSaving = false;
+        update();
       },
       (_) {
-        Get.snackbar(
-          ManagerStrings.done,
-          ManagerStrings.yourRecordSuccessfullyAdded,
-        );
-        Get.toNamed(Routes.mainHome);
+        isSaving = false;
+        imageUrl.clear();
+        selectedImage.clear();
+        _clearForm();
+        update();
+        _showSuccess();
       },
     );
   }
 
-  String convertDateToPostgresFormat(String input) {
-    try {
-      final parts = input.split('/');
-      if (parts.length != 3) return input;
+  void _clearForm() {
+    diseaseNameController.clear();
+    description.clear();
+    doctorName.clear();
+    medicineNames.clear();
+    dateController.clear();
+  }
 
-      final day = parts[0].padLeft(2, '0');
-      final month = parts[1].padLeft(2, '0');
-      final year = parts[2];
-
-      return '$year-$month-$day'; // YYYY-MM-DD
-    } catch (e) {
-      return input; // fallback
+  void _showSuccess() {
+    final BuildContext? context = Get.context;
+    if (context == null) {
+      _finishRecordSave();
+      return;
     }
+
+    // Navigator-based dialog avoids GetX snackbars' invalid Overlay ancestor.
+    dialogRender(
+      context: context,
+      stateRenderType: StateRenderType.popUpSuccessState,
+      message: ManagerStrings.yourRecordSuccessfullyAdded,
+      title: '',
+      retryAction: _finishRecordSave,
+    );
+  }
+
+  Future<void> _finishRecordSave() async {
+    await loadRecords();
+    Get.toNamed(Routes.mainHome);
+  }
+
+  String convertDateToPostgresFormat(String input) {
+    final parts = input.split('/');
+    if (parts.length != 3) return input;
+
+    final day = parts[0].padLeft(2, '0');
+    final month = parts[1].padLeft(2, '0');
+    final year = parts[2];
+    return '$year-$month-$day';
   }
 
   @override
   void onInit() {
+    records_di.initPatientRecordsData();
     patientName = prefs.getPatientName();
+    patientNameController.text = patientName;
+    loadRecords();
     super.onInit();
+  }
+
+  @override
+  void onClose() {
+    patientNameController.dispose();
+    diseaseNameController.dispose();
+    description.dispose();
+    doctorName.dispose();
+    medicineNames.dispose();
+    dateController.dispose();
+    super.onClose();
   }
 }
