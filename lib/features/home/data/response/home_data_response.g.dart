@@ -16,6 +16,7 @@ HomeResponse _$HomeResponseFromJson(Map<String, dynamic> json) => HomeResponse(
       specialty: json['specialty'] as String?,
       coastPerHour: (json['coast_per_hour'] as num?)?.toDouble(),
       rating: (json['rating'] as num?)?.toDouble(),
+      hasSupportedConsultations: json['has_supported_consultations'] as bool?,
     );
 
 Map<String, dynamic> _$HomeResponseToJson(HomeResponse instance) =>
@@ -29,6 +30,7 @@ Map<String, dynamic> _$HomeResponseToJson(HomeResponse instance) =>
       'specialty': instance.specialty,
       'rating': instance.rating,
       'coast_per_hour': instance.coastPerHour,
+      'has_supported_consultations': instance.hasSupportedConsultations,
     };
 
 const _$SectionTypeEnumMap = {

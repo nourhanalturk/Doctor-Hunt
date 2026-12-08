@@ -111,9 +111,10 @@ disposeAddAppointmentRequest() {
 
 initDoctorAppointments() {
   initAddAppointmentRequest();
-  if (!Get.isRegistered<DoctorAppointmentController>()) {
-    Get.put<DoctorAppointmentController>(DoctorAppointmentController());
+  if (Get.isRegistered<DoctorAppointmentController>()) {
+    Get.delete<DoctorAppointmentController>();
   }
+  Get.put<DoctorAppointmentController>(DoctorAppointmentController());
 }
 
 disposeDoctorAppointments() {

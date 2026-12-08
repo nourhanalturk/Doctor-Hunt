@@ -16,6 +16,7 @@ Widget appointmentDetailsDialog({
   required String contactNumber,
   required dynamic Function()? onPressed,
   String? imagePath,
+  String? supportLabel,
 }) {
   var size = MediaQuery.of(Get.context!).size;
   return Dialog(
@@ -83,6 +84,19 @@ Widget appointmentDetailsDialog({
                   color: ManagerColors.blueBell,
                 ),
               ),
+              if (supportLabel != null && supportLabel.isNotEmpty) ...[
+                SizedBox(
+                  height: size.height * ManagerOpacity.op0_01,
+                ),
+                Text(
+                  supportLabel,
+                  style: getMediumTextStyle(
+                    fontSize: ManagerFontSize.s14,
+                    color: ManagerColors.primaryColor,
+                  ),
+                  textAlign: TextAlign.center,
+                ),
+              ],
               SizedBox(
                 height: size.height * ManagerOpacity.op0_02,
               ),

@@ -44,8 +44,8 @@ class BookingsView extends StatelessWidget {
                         Get.find<MainHomeController>().changeBottomNavIndex(0),
                   ),
                 if (!controller.isLoading &&
-                    controller.userBookingsAppointments.isNotEmpty)
-                  ...[
+                    controller.userBookingsAppointments.isNotEmpty) ...[
+                  if (controller.normalAppointments.isNotEmpty) ...[
                     Padding(
                       padding: const EdgeInsetsDirectional.only(
                         start: 20,
@@ -58,17 +58,17 @@ class BookingsView extends StatelessWidget {
                           fontFamily: ManagerFontFamily.fontFamily,
                           fontSize: 18,
                           fontWeight: FontWeight.w700,
-                          color: Color(0xFF1E2422),
+                          color: const Color(0xFF1E2422),
                         ),
                       ),
                     ),
-                    ...controller.userBookingsAppointments.map(
+                    ...controller.normalAppointments.map(
                       (model) => bookingAppointmentCard(
                         patientName: model.dependentName ?? '',
                         imageUrl: model.dependentImageUrl,
                         date: controller.formatDate(model.appointmentTime),
                         time: controller.formatTime(model.appointmentTime),
-                        statusLabel: ManagerStrings.appointmentPending,
+                        statusLabel: controller.statusLabel(model.status),
                         onDetails: () async {
                           await controller.getDoctorName(model.doctorId);
                           Get.dialog(
@@ -83,6 +83,47 @@ class BookingsView extends StatelessWidget {
                       ),
                     ),
                   ],
+                  if (controller.supportedAppointments.isNotEmpty) ...[
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        start: 20,
+                        end: 20,
+                        top: 8,
+                        bottom: 14,
+                      ),
+                      child: Text(
+                        ManagerStrings.supportedAppointments,
+                        style: TextStyle(
+                          fontFamily: ManagerFontFamily.fontFamily,
+                          fontSize: 18,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF1E2422),
+                        ),
+                      ),
+                    ),
+                    ...controller.supportedAppointments.map(
+                      (model) => bookingAppointmentCard(
+                        patientName: model.dependentName ?? '',
+                        imageUrl: model.dependentImageUrl,
+                        date: controller.formatDate(model.appointmentTime),
+                        time: controller.formatTime(model.appointmentTime),
+                        supportLabel: controller.supportStatusLabel(model),
+                        onDetails: () async {
+                          await controller.getDoctorName(model.doctorId);
+                          Get.dialog(
+                            appointmentDetailsDialog(
+                              doctorName: controller.doctorName,
+                              contactNumber: model.contactNumber ?? '',
+                              imagePath: model.dependentImageUrl,
+                              supportLabel: controller.supportStatusLabel(model),
+                              onPressed: () => Get.back(),
+                            ),
+                          );
+                        },
+                      ),
+                    ),
+                  ],
+                ],
               ],
             ),
           ),

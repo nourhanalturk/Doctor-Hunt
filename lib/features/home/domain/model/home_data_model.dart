@@ -10,6 +10,7 @@ class HomeModel {
   final String? specialty;
   final double? rating;
   final double? coastPerHour;
+  final bool hasSupportedConsultations;
 
   HomeModel({
     required this.id,
@@ -21,6 +22,7 @@ class HomeModel {
     this.specialty,
     this.rating,
     this.coastPerHour,
+    this.hasSupportedConsultations = false,
   });
 
   @override

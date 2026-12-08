@@ -478,6 +478,20 @@ class ManagerStrings {
   static String get profileInfo => tr('profileInfo');
   static String get patientRecords => tr('patientRecords');
   static String get appointmentPending => tr('appointmentPending');
+
+  static String get supportPending => tr('supportPending');
+
+  static String get supportApproved => tr('supportApproved');
+
+  static String get supportRejected => tr('supportRejected');
+
+  static String get supportedConsultation => tr('supportedConsultation');
+
+  static String get supportedAppointments => tr('supportedAppointments');
+
+  static String get supportedDoctors => tr('supportedDoctors');
+
+  static String get supportedBadge => tr('supportedBadge');
   static String get chatWithYourDoctorsHere => tr('chatWithYourDoctorsHere');
   static String get myAppointments => tr('myAppointments');
 
@@ -507,6 +521,21 @@ class ManagerStrings {
   static String get dateAndTime => tr('dateAndTime');
   static String get chooseDate => tr('chooseDate');
   static String get chooseTime => tr('chooseTime');
+
+  static String get supportedHours => tr('supportedHours');
+
+  static String get noSupportedHoursForThisDay =>
+      tr('noSupportedHoursForThisDay');
+
+  static String get supportRequest => tr('supportRequest');
+
+  static String get supportProofRequiredHint => tr('supportProofRequiredHint');
+
+  static String get uploadSupportProof => tr('uploadSupportProof');
+
+  static String get proofUploaded => tr('proofUploaded');
+
+  static String get supportProofRequired => tr('supportProofRequired');
   static String get patientNameRequired => tr('patientNameRequired');
   static String get contactNumberRequired => tr('contactNumberRequired');
   static String get invalidContactNumber => tr('invalidContactNumber');

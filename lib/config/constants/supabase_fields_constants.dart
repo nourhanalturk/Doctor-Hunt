@@ -36,7 +36,26 @@ class SupabaseFieldsConstants {
   static const String fullName = 'full_name';
   static const String profileImageUrl = 'profile_image_url';
 
+  // Supported / charitable consultations.
+  static const String consultationType = 'consultation_type';
+  static const String supportStatus = 'support_status';
+  static const String supportDocumentPath = 'support_document_path';
+  static const String supportFundId = 'support_fund_id';
+  static const String coveredAmount = 'covered_amount';
+  static const String supportRequestedAt = 'support_requested_at';
+  static const String supportReviewedAt = 'support_reviewed_at';
+  static const String supportReviewNote = 'support_review_note';
+  static const String supportedAvailableTime = 'supported_available_time';
+  static const String hasSupportedConsultations = 'has_supported_consultations';
 
-
-
+  // Support funds / per-doctor allocations.
+  static const String sponsor = 'sponsor';
+  static const String totalAmount = 'total_amount';
+  static const String remainingAmount = 'remaining_amount';
+  static const String currency = 'currency';
+  static const String fundId = 'fund_id';
+  static const String allocatedAmount = 'allocated_amount';
+  static const String usedAmount = 'used_amount';
+  static const String allocatedHours = 'allocated_hours';
+  static const String usedHours = 'used_hours';
 }

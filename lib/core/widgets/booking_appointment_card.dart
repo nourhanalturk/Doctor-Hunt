@@ -7,7 +7,8 @@ Widget bookingAppointmentCard({
   required String? imageUrl,
   required String date,
   required String time,
-  required String statusLabel,
+  String? statusLabel,
+  String? supportLabel,
   required VoidCallback onDetails,
 }) {
   return Container(
@@ -101,24 +102,53 @@ Widget bookingAppointmentCard({
                     ),
                   ),
                   const SizedBox(width: 8),
-                  Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 5,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFDDF5E8),
-                      borderRadius: BorderRadius.circular(999),
-                    ),
-                    child: Text(
-                      statusLabel,
-                      style: TextStyle(
-                        fontFamily: ManagerFontFamily.fontFamily,
-                        fontSize: 11.5,
-                        fontWeight: FontWeight.w700,
-                        color: Color(0xFF168A57),
-                      ),
-                    ),
+                  Column(
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      if (statusLabel != null && statusLabel.isNotEmpty)
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFDDF5E8),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            statusLabel,
+                            style: TextStyle(
+                              fontFamily: ManagerFontFamily.fontFamily,
+                              fontSize: 11.5,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF168A57),
+                            ),
+                          ),
+                        ),
+                      if (supportLabel != null && supportLabel.isNotEmpty) ...[
+                        if (statusLabel != null && statusLabel.isNotEmpty)
+                          const SizedBox(height: 6),
+                        Container(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 10,
+                            vertical: 5,
+                          ),
+                          decoration: BoxDecoration(
+                            color: const Color(0xFFFFF3D6),
+                            borderRadius: BorderRadius.circular(999),
+                          ),
+                          child: Text(
+                            supportLabel,
+                            style: TextStyle(
+                              fontFamily: ManagerFontFamily.fontFamily,
+                              fontSize: 11,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFFB07A00),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ],
                   ),
                 ],
               ),

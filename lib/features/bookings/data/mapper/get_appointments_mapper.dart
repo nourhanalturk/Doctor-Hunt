@@ -13,5 +13,10 @@ extension GetAppointmentsMapper on GetAppointmentsResponse {
     contactNumber: contactNumber.onNull(),
     dependentImageUrl: dependentImageUrl.onNull(),
     createdAt: createdAt ?? DateTime.now(),
+    consultationType: consultationType.onNull().isEmpty
+        ? 'paid'
+        : consultationType.onNull(),
+    supportStatus:
+        supportStatus.onNull().isEmpty ? 'not_required' : supportStatus.onNull(),
   );
 }

@@ -8,6 +8,8 @@ class AppointmentModel {
   final String? contactNumber;
   final String? dependentImageUrl;
   final DateTime createdAt;
+  final String consultationType;
+  final String supportStatus;
 
   AppointmentModel({
     required this.appointmentId,
@@ -19,5 +21,7 @@ class AppointmentModel {
     this.contactNumber,
     this.dependentImageUrl,
     required this.createdAt,
+    this.consultationType = 'paid',
+    this.supportStatus = 'not_required',
   });
 }

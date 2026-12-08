@@ -5,6 +5,7 @@ import 'package:tender/core/resources/manager_fonts.dart';
 import 'package:tender/core/resources/manager_icons.dart';
 import 'package:tender/core/resources/manager_images.dart';
 import 'package:tender/core/widgets/home_doctor_art.dart';
+import 'package:tender/core/resources/manager_strings.dart';
 
 import '../../features/favorites/presentation/controller/favorites_controller.dart';
 
@@ -21,6 +22,7 @@ Widget doctorInfoCard({
   double? cardWidth,
   bool? isFavInfoShown,
   double? imageRadius,
+  bool hasSupportedConsultations = false,
 }) {
   final BuildContext context = Get.context!;
   final bool isRtl = Directionality.of(context) == TextDirection.rtl;
@@ -90,6 +92,13 @@ Widget doctorInfoCard({
                               left: isRtl ? null : 8,
                               right: isRtl ? 8 : null,
                               child: _RatingPill(rate: doctorRate!),
+                            ),
+                          if (hasSupportedConsultations)
+                            Positioned(
+                              bottom: 8,
+                              left: isRtl ? null : 8,
+                              right: isRtl ? 8 : null,
+                              child: const _SupportedBadge(),
                             ),
                           Positioned(
                             top: 8,
@@ -264,6 +273,38 @@ class _FavoriteButton extends StatelessWidget {
           ),
         );
       },
+    );
+  }
+}
+
+class _SupportedBadge extends StatelessWidget {
+  const _SupportedBadge();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
+      decoration: BoxDecoration(
+        color: const Color(0xFFEAF7F0),
+        borderRadius: BorderRadius.circular(999),
+        border: Border.all(color: const Color(0xFFBFE6D1)),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          const Icon(Icons.volunteer_activism_rounded, size: 10, color: Color(0xFF168A57)),
+          const SizedBox(width: 3),
+          Text(
+            ManagerStrings.supportedBadge,
+            style: TextStyle(
+              fontFamily: ManagerFontFamily.fontFamily,
+              fontSize: 9.5,
+              fontWeight: FontWeight.w700,
+              color: const Color(0xFF168A57),
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

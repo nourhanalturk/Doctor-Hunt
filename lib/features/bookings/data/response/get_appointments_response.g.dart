@@ -20,6 +20,8 @@ GetAppointmentsResponse _$GetAppointmentsResponseFromJson(
       dependentImageUrl: json['dependent_image_url'] as String?,
       createdAt:
           GetAppointmentsResponse._fromJson(json['created_at'] as String),
+      consultationType: json['consultation_type'] as String?,
+      supportStatus: json['support_status'] as String?,
     );
 
 Map<String, dynamic> _$GetAppointmentsResponseToJson(
@@ -35,4 +37,6 @@ Map<String, dynamic> _$GetAppointmentsResponseToJson(
       'contact_number': instance.contactNumber,
       'dependent_image_url': instance.dependentImageUrl,
       'created_at': GetAppointmentsResponse._toJson(instance.createdAt),
+      'consultation_type': instance.consultationType,
+      'support_status': instance.supportStatus,
     };

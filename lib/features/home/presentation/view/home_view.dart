@@ -96,6 +96,14 @@ class _HomeSections extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final List<HomeModel> supportedDoctors = <int, HomeModel>{
+      for (final HomeModel d in <HomeModel>[
+        ...controller.popularDoctors,
+        ...controller.featuredDoctors,
+      ])
+        if (d.hasSupportedConsultations) d.id: d,
+    }.values.toList();
+
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -125,10 +133,19 @@ class _HomeSections extends StatelessWidget {
                 doctorId: model.id,
                 doctorRate: model.rating.toString(),
                 coastByHour: model.coastPerHour.onNull().toString(),
+                hasSupportedConsultations: model.hasSupportedConsultations,
               );
             },
           ),
         ),
+        if (supportedDoctors.isNotEmpty) ...[
+          HomeSectionHeader(title: ManagerStrings.supportedDoctors),
+          _DoctorGrid(
+            doctors: supportedDoctors,
+            controller: controller,
+            cardHeight: 196,
+          ),
+        ],
         HomeSectionHeader(title: ManagerStrings.featureDoctors),
         _DoctorGrid(
           doctors: controller.featuredDoctors,
@@ -220,6 +237,7 @@ class _DoctorGrid extends StatelessWidget {
                   cardHeight: cardHeight,
                   cardWidth: itemWidth,
                   imageRadius: 14,
+                  hasSupportedConsultations: model.hasSupportedConsultations,
                 ),
               );
             }).toList(),
