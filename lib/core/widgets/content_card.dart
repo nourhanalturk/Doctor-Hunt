@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tender/core/resources/manager_fonts.dart';
+import 'package:tender/core/resources/manager_width.dart';
+import 'package:tender/core/resources/manager_height.dart';
 import 'package:tender/core/resources/manager_icons.dart';
 import 'package:tender/core/resources/manager_images.dart';
 import 'package:tender/core/widgets/home_doctor_art.dart';
+import 'package:tender/core/resources/manager_strings.dart';
+import 'package:tender/core/widgets/supported_ribbon_badge.dart';
 
 import '../../features/favorites/presentation/controller/favorites_controller.dart';
 
@@ -23,6 +27,7 @@ Widget contentCard({
   String? doctorRate,
   String? coastByHour,
   int? doctorId,
+  bool hasSupportedConsultations = false,
 }) {
   final BuildContext context = Get.context!;
   final bool isRtl = Directionality.of(context) == TextDirection.rtl;
@@ -86,6 +91,14 @@ Widget contentCard({
                                     const _DoctorFallback(),
                               ),
                       ),
+                      if (hasSupportedConsultations)
+                        PositionedDirectional(
+                          top: ManagerHeight.h8,
+                          end: ManagerWidth.w8,
+                          child: SupportedRibbonBadge(
+                            label: ManagerStrings.supportedBadge.toUpperCase(),
+                          ),
+                        ),
                       if (doctorId != null)
                         Positioned(
                           top: 8,

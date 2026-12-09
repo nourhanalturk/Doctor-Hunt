@@ -8,4 +8,8 @@ class SupabaseTableConstants {
   static const medicalRecords = 'medical_records';
   static const records = 'records';
   static const String profile = 'profile';
+
+  // Supported / charitable consultations.
+  static const String supportFunds = 'support_funds';
+  static const String doctorSupportAllocations = 'doctor_support_allocations';
 }

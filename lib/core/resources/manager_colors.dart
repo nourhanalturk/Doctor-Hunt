@@ -54,6 +54,7 @@ class ManagerColors {
   static const Color mintSoftBorder = Color(0x99D9EFE2);
   static const Color mintPrimaryLight = Color(0xFF32A577);
   static const Color mintDisabled = Color(0xFFB9C9C1);
+  static const Color mintSupport = Color(0xFF16A772);
   static const Color glassWhiteStrong = Color(0xB3FFFFFF);
   static const Color mintShadowStrong = Color(0x33168A57);
 }

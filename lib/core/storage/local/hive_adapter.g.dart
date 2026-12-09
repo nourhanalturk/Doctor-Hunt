@@ -24,13 +24,14 @@ class HomeModelAdapter extends TypeAdapter<HomeModel> {
       specialty: fields[6] as String?,
       rating: (fields[7] as num?)?.toDouble(),
       coastPerHour: (fields[8] as num?)?.toDouble(),
+      hasSupportedConsultations: (fields[9] as bool?) ?? false,
     );
   }
 
   @override
   void write(BinaryWriter writer, HomeModel obj) {
     writer
-      ..writeByte(9)
+      ..writeByte(10)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -48,7 +49,9 @@ class HomeModelAdapter extends TypeAdapter<HomeModel> {
       ..writeByte(7)
       ..write(obj.rating)
       ..writeByte(8)
-      ..write(obj.coastPerHour);
+      ..write(obj.coastPerHour)
+      ..writeByte(9)
+      ..write(obj.hasSupportedConsultations);
   }
 
   @override

@@ -5,10 +5,42 @@ import '../response/available_times_response.dart';
 
 extension AvailableTimesMapper on List<AvailableTimesResponse> {
   List<AvailableTimeModel> toDomain(String date) {
-    return expand((response) => response.availableTimes)
-        .map((time) => AvailableTimeModel(dateTime: _parseTime(date, time)))
-        .where((model) => model.dateTime.year != 1970)
-        .toList();
+    final List<AvailableTimeModel> result = [];
+    final Set<DateTime> seen = <DateTime>{};
+
+    for (final response in this) {
+      final Set<DateTime> supportedTimes = response.supportedAvailableTimes
+          .map((time) => _parseTime(date, time))
+          .where((dateTime) => dateTime.year != 1970)
+          .toSet();
+
+      for (final time in response.availableTimes) {
+        final DateTime dateTime = _parseTime(date, time);
+        if (dateTime.year == 1970 || !seen.add(dateTime)) continue;
+
+        result.add(
+          AvailableTimeModel(
+            dateTime: dateTime,
+            isSupported: supportedTimes.contains(dateTime),
+          ),
+        );
+      }
+
+      // Include supported-only times that are not present in available_time.
+      for (final time in response.supportedAvailableTimes) {
+        final DateTime dateTime = _parseTime(date, time);
+        if (dateTime.year == 1970 || !seen.add(dateTime)) continue;
+
+        result.add(
+          AvailableTimeModel(
+            dateTime: dateTime,
+            isSupported: true,
+          ),
+        );
+      }
+    }
+
+    return result;
   }
 }
 

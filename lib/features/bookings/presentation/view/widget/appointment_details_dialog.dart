@@ -1,103 +1,213 @@
 import 'package:flutter/material.dart';
-import 'package:get/get.dart';
 import 'package:tender/core/extensions/extensions.dart';
-import 'package:tender/core/resources/manager_radius.dart';
-
-import '../../../../../core/resources/manager_colors.dart';
-import '../../../../../core/resources/manager_font_size.dart';
-import '../../../../../core/resources/manager_opacity.dart';
-import '../../../../../core/resources/manager_strings.dart';
-import '../../../../../core/resources/manager_styles.dart';
-import '../../../../../core/resources/manager_width.dart';
-import '../../../../../core/widgets/main_button.dart';
+import 'package:tender/core/resources/manager_fonts.dart';
+import 'package:tender/core/resources/manager_strings.dart';
+import 'package:tender/core/widgets/glass_card.dart';
+import 'package:tender/core/widgets/modern_action_button.dart';
 
 Widget appointmentDetailsDialog({
   required String doctorName,
   required String contactNumber,
   required dynamic Function()? onPressed,
   String? imagePath,
+  String? supportLabel,
 }) {
-  var size = MediaQuery.of(Get.context!).size;
+  final hasImage = (imagePath ?? '').trim().isNotEmpty;
+
   return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(14),
-      ),
-      backgroundColor: ManagerColors.white,
-      child: SizedBox(
-        height: size.height * ManagerOpacity.op0_54,
-        width: size.width * 1.0,
-        child: Padding(
-          padding: EdgeInsets.all(
-            ManagerWidth.w20,
-          ),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: size.width * ManagerOpacity.op0_5,
-                height: size.height * ManagerOpacity.op0_2,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: ManagerColors.primaryColor
-                      .withOpacity(ManagerOpacity.op0_2),
+    backgroundColor: Colors.transparent,
+    insetPadding: const EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+    child: GlassCard(
+      margin: EdgeInsets.zero,
+      padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 22),
+      borderRadius: 28,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 108,
+              height: 108,
+              padding: const EdgeInsets.all(4),
+              decoration: BoxDecoration(
+                shape: BoxShape.circle,
+                gradient: const LinearGradient(
+                  begin: AlignmentDirectional.topStart,
+                  end: AlignmentDirectional.bottomEnd,
+                  colors: [Color(0xFFE6F7EE), Color(0xFFBFEAD2)],
                 ),
-                child: Padding(
-                  padding: EdgeInsets.all(
-                    ManagerWidth.w10,
+                boxShadow: const [
+                  BoxShadow(
+                    color: Color(0x1A168A57),
+                    blurRadius: 16,
+                    offset: Offset(0, 8),
                   ),
-                  child: imagePath != ''
-                      ? CircleAvatar(
-                          radius: ManagerRadius.r30,
-                          backgroundImage:NetworkImage(imagePath.onNull())
-                        )
-                      : Center(
-                          child: Text(
-                            ManagerStrings.noImageAttached,
-                            style: getMediumTextStyle(
-                              fontSize: ManagerFontSize.s19,
-                              color: ManagerColors.white,
-                            ),
-                            textAlign: TextAlign.center,
-                          ),
+                ],
+              ),
+              child: ClipOval(
+                child: hasImage
+                    ? Image.network(
+                        imagePath.onNull(),
+                        fit: BoxFit.cover,
+                        errorBuilder: (_, __, ___) => const _NoImage(),
+                      )
+                    : const _NoImage(),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Text(
+              ManagerStrings.viewDetails,
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontFamily: ManagerFontFamily.fontFamily,
+                fontSize: 22,
+                fontWeight: FontWeight.w800,
+                color: const Color(0xFF154734),
+              ),
+            ),
+            const SizedBox(height: 16),
+            _DetailRow(
+              icon: Icons.person_rounded,
+              label: ManagerStrings.doctorName,
+              value: doctorName,
+            ),
+            const SizedBox(height: 10),
+            _DetailRow(
+              icon: Icons.phone_rounded,
+              label: ManagerStrings.contactNumber,
+              value: contactNumber.isEmpty ? '-' : contactNumber,
+            ),
+            if (supportLabel != null && supportLabel.isNotEmpty) ...[
+              const SizedBox(height: 12),
+              Container(
+                width: double.infinity,
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFFFF6DD),
+                  borderRadius: BorderRadius.circular(14),
+                  border: Border.all(color: const Color(0xFFF0DFA8)),
+                ),
+                child: Row(
+                  children: [
+                    const Icon(
+                      Icons.volunteer_activism_rounded,
+                      size: 18,
+                      color: Color(0xFFB07A00),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        supportLabel,
+                        style: TextStyle(
+                          fontFamily: ManagerFontFamily.fontFamily,
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: const Color(0xFF8A6400),
                         ),
+                      ),
+                    ),
+                  ],
                 ),
-              ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
-              ),
-              Text(
-                '${ManagerStrings.doctorName} is \n $doctorName',
-                style: getBoldTextStyle(
-                  fontSize: ManagerFontSize.s30,
-                  color: ManagerColors.black,
-                ),
-                textAlign: TextAlign.center,
-              ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_01,
-              ),
-              Text(
-                '${ManagerStrings.contactNumber} is $contactNumber',
-                style: getRegularTextStyle(
-                  fontSize: ManagerFontSize.s16,
-                  color: ManagerColors.blueBell,
-                ),
-              ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
-              ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
-              ),
-              mainButton(
-                onPressed: onPressed,
-                buttonText: ManagerStrings.done,
-              ),
-              SizedBox(
-                height: size.height * ManagerOpacity.op0_02,
               ),
             ],
-          ),
+            const SizedBox(height: 20),
+            ModernActionButton(
+              label: ManagerStrings.done,
+              icon: Icons.check_rounded,
+              onPressed: onPressed,
+            ),
+          ],
         ),
-      ));
+      ),
+    ),
+  );
+}
+
+class _DetailRow extends StatelessWidget {
+  const _DetailRow({
+    required this.icon,
+    required this.label,
+    required this.value,
+  });
+
+  final IconData icon;
+  final String label;
+  final String value;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
+      decoration: BoxDecoration(
+        color: const Color(0xFFF3FAF6),
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(color: const Color(0xFFDCEFE5)),
+      ),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Container(
+            width: 34,
+            height: 34,
+            decoration: BoxDecoration(
+              color: const Color(0xFFE6F4EC),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Icon(icon, size: 18, color: const Color(0xFF168A57)),
+          ),
+          const SizedBox(width: 10),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  label,
+                  style: TextStyle(
+                    fontFamily: ManagerFontFamily.fontFamily,
+                    fontSize: 12,
+                    color: const Color(0xFF6E7B76),
+                    fontWeight: FontWeight.w500,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  value,
+                  style: TextStyle(
+                    fontFamily: ManagerFontFamily.fontFamily,
+                    fontSize: 15,
+                    color: const Color(0xFF1E2B27),
+                    fontWeight: FontWeight.w700,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _NoImage extends StatelessWidget {
+  const _NoImage();
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: const Color(0xFFEAF7F0),
+      alignment: Alignment.center,
+      child: Text(
+        ManagerStrings.noImageAttached,
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontFamily: ManagerFontFamily.fontFamily,
+          fontSize: 12,
+          color: const Color(0xFF5F7269),
+          fontWeight: FontWeight.w600,
+        ),
+      ),
+    );
+  }
 }

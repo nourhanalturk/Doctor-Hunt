@@ -2,9 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tender/core/resources/manager_fonts.dart';
+import 'package:tender/core/resources/manager_width.dart';
+import 'package:tender/core/resources/manager_height.dart';
 import 'package:tender/core/resources/manager_icons.dart';
 import 'package:tender/core/resources/manager_images.dart';
 import 'package:tender/core/widgets/home_doctor_art.dart';
+import 'package:tender/core/resources/manager_strings.dart';
+import 'package:tender/core/widgets/supported_ribbon_badge.dart';
 
 import '../../features/favorites/presentation/controller/favorites_controller.dart';
 
@@ -21,6 +25,7 @@ Widget doctorInfoCard({
   double? cardWidth,
   bool? isFavInfoShown,
   double? imageRadius,
+  bool hasSupportedConsultations = false,
 }) {
   final BuildContext context = Get.context!;
   final bool isRtl = Directionality.of(context) == TextDirection.rtl;
@@ -90,6 +95,14 @@ Widget doctorInfoCard({
                               left: isRtl ? null : 8,
                               right: isRtl ? 8 : null,
                               child: _RatingPill(rate: doctorRate!),
+                            ),
+                          if (hasSupportedConsultations)
+                            PositionedDirectional(
+                              bottom: 8,
+                              start: 8,
+                              child: SupportedRibbonBadge(
+                                label: ManagerStrings.supportedBadge.toUpperCase(),
+                              ),
                             ),
                           Positioned(
                             top: 8,

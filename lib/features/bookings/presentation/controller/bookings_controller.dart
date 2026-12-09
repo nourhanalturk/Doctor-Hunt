@@ -6,6 +6,7 @@ import 'package:tender/config/di/di.dart';
 import 'package:tender/features/bookings/data/request/get_doctor_request.dart';
 import 'package:tender/features/bookings/domain/usecase/get_appointments_usecase.dart';
 import 'package:tender/features/bookings/domain/usecase/get_doctor_usecase.dart';
+import 'package:tender/core/resources/manager_strings.dart';
 import 'package:tender/features/doctor_appointment/domain/model/appointment_model.dart';
 
 class BookingsController extends GetxController {
@@ -14,6 +15,14 @@ class BookingsController extends GetxController {
   static const String statusCancelled = 'cancelled';
 
   List<AppointmentModel> userBookingsAppointments = [];
+
+  List<AppointmentModel> get normalAppointments => userBookingsAppointments
+      .where((appointment) => appointment.consultationType != 'supported')
+      .toList();
+
+  List<AppointmentModel> get supportedAppointments => userBookingsAppointments
+      .where((appointment) => appointment.consultationType == 'supported')
+      .toList();
 
   bool isLoading = false;
 
@@ -64,9 +73,22 @@ class BookingsController extends GetxController {
 
   String statusLabel(String status) {
     final normalized = status.trim().toLowerCase();
-    if (normalized == statusDone) return 'done';
-    if (normalized == statusCancelled) return 'cancelled';
-    return 'pending';
+    if (normalized == statusDone) return ManagerStrings.done;
+    if (normalized == statusCancelled) return ManagerStrings.cancel;
+    return ManagerStrings.appointmentPending;
+  }
+
+  String? supportStatusLabel(AppointmentModel model) {
+    if (model.consultationType != 'supported') return null;
+    switch (model.supportStatus) {
+      case 'approved':
+        return ManagerStrings.supportApproved;
+      case 'rejected':
+        return ManagerStrings.supportRejected;
+      case 'pending':
+      default:
+        return ManagerStrings.supportedConsultation;
+    }
   }
 
   String doctorName = '';

@@ -28,7 +28,10 @@ class AvailableTimesRemoteDataSourceImpl
   ) async {
     final response = await client
         .from(SupabaseTableConstants.availableTimes)
-        .select(SupabaseFieldsConstants.availableTime)
+        .select(
+          '${SupabaseFieldsConstants.availableTime}, '
+          '${SupabaseFieldsConstants.supportedAvailableTime}',
+        )
         .eq(SupabaseFieldsConstants.doctorId, request.doctorId)
         .eq(SupabaseFieldsConstants.availableDate, request.date);
 
@@ -45,7 +48,10 @@ class AvailableTimesRemoteDataSourceImpl
   ) async {
     final currentTimes = await client
         .from(SupabaseTableConstants.availableTimes)
-        .select(SupabaseFieldsConstants.availableTime)
+        .select(
+          '${SupabaseFieldsConstants.availableTime}, '
+          '${SupabaseFieldsConstants.supportedAvailableTime}',
+        )
         .eq(SupabaseFieldsConstants.doctorId, request.doctorId)
         .eq(SupabaseFieldsConstants.availableDate, request.date)
         .single();
@@ -55,10 +61,18 @@ class AvailableTimesRemoteDataSourceImpl
                 const <dynamic>[])
             .where((time) => time != request.timeToRemove)
             .toList();
+    final updatedSupportedTimes =
+        ((currentTimes[SupabaseFieldsConstants.supportedAvailableTime] as List?) ??
+                const <dynamic>[])
+            .where((time) => time != request.timeToRemove)
+            .toList();
 
     await client
         .from(SupabaseTableConstants.availableTimes)
-        .update({SupabaseFieldsConstants.availableTime: updatedTimes})
+        .update({
+          SupabaseFieldsConstants.availableTime: updatedTimes,
+          SupabaseFieldsConstants.supportedAvailableTime: updatedSupportedTimes,
+        })
         .eq(SupabaseFieldsConstants.doctorId, request.doctorId)
         .eq(SupabaseFieldsConstants.availableDate, request.date);
   }

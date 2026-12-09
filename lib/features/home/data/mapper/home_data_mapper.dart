@@ -13,5 +13,6 @@ extension HomeMapper on HomeResponse {
     specialty: specialty.onNull(),
     rating: rating.onNull(),
     coastPerHour: coastPerHour.onNull(),
+    hasSupportedConsultations: hasSupportedConsultations ?? false,
   );
 }

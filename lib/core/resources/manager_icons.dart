@@ -18,6 +18,7 @@ class ManagerIcons {
   static IconData favoriteFilled = Icons.favorite;
   static IconData star = Icons.star;
   static IconData outlineStar = Icons.star_border;
+  static IconData volunteerActivism = Icons.volunteer_activism_rounded;
 
 
 }

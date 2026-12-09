@@ -32,6 +32,12 @@ class AddAppointmentResponse {
   @JsonKey(name: ResponseConstants.createdAt, fromJson: _fromJson, toJson: _toJson)
   DateTime? createdAt;
 
+  @JsonKey(name: ResponseConstants.consultationType)
+  String? consultationType;
+
+  @JsonKey(name: ResponseConstants.supportStatus)
+  String? supportStatus;
+
   AddAppointmentResponse({
     this.appointmentId,
     this.doctorId,
@@ -42,6 +48,8 @@ class AddAppointmentResponse {
     this.contactNumber,
     this.dependentImageUrl,
     this.createdAt,
+    this.consultationType,
+    this.supportStatus,
   });
 
   factory AddAppointmentResponse.fromJson(Map<String, dynamic> json) =>

@@ -31,6 +31,9 @@ class HomeResponse {
   @JsonKey(name: ResponseConstants.coastPerHour)
   final double? coastPerHour;
 
+  @JsonKey(name: ResponseConstants.hasSupportedConsultations)
+  final bool? hasSupportedConsultations;
+
   HomeResponse({
     required this.id,
     required this.createdAt,
@@ -41,6 +44,7 @@ class HomeResponse {
     this.specialty,
     this.coastPerHour,
     this.rating,
+    this.hasSupportedConsultations,
   });
 
   factory HomeResponse.fromJson(Map<String, dynamic> json) =>

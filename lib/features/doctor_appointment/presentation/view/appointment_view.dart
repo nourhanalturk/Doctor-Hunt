@@ -381,6 +381,109 @@ class DoctorAppointmentView extends StatelessWidget {
                     ),
                   const SizedBox(height: 18),
                   _sectionLabel(
+                    Icons.volunteer_activism_rounded,
+                    ManagerStrings.supportedHours,
+                  ),
+                  const SizedBox(height: 12),
+                  if (controller.isAvailableTimesLoading)
+                    SizedBox(
+                      height: 54,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: 3,
+                        separatorBuilder: (_, __) => const SizedBox(width: 10),
+                        itemBuilder: (_, __) => const ShimmerTimeCircle(),
+                      ),
+                    )
+                  else if (controller.supportedTimes.isEmpty)
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF4F8F6),
+                        borderRadius: BorderRadius.circular(14),
+                      ),
+                      child: Text(
+                        ManagerStrings.noSupportedHoursForThisDay,
+                        textAlign: TextAlign.center,
+                        style: TextStyle(
+                          fontFamily: ManagerFontFamily.fontFamily,
+                          fontSize: 12,
+                          color: const Color(0xFF7E8A86),
+                        ),
+                      ),
+                    )
+                  else
+                    SizedBox(
+                      height: 54,
+                      child: ListView.separated(
+                        scrollDirection: Axis.horizontal,
+                        itemCount: controller.supportedTimes.length,
+                        separatorBuilder: (_, __) => const SizedBox(width: 10),
+                        itemBuilder: (context, index) {
+                          return ModernChoiceChip(
+                            label: controller.supportedTimes[index],
+                            selected:
+                                controller.supportedTimeSelectedIndex == index,
+                            icon: Icons.volunteer_activism_rounded,
+                            onTap: () => controller.onSelectSupportedTime(index),
+                          );
+                        },
+                      ),
+                    ),
+                  if (controller.isSelectedTimeSupported) ...[
+                    const SizedBox(height: 14),
+                    Container(
+                      width: double.infinity,
+                      padding: const EdgeInsets.all(14),
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF1FAF5),
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: const Color(0x33168A57)),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            ManagerStrings.supportRequest,
+                            style: TextStyle(
+                              fontFamily: ManagerFontFamily.fontFamily,
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: const Color(0xFF1E6C49),
+                            ),
+                          ),
+                          const SizedBox(height: 6),
+                          Text(
+                            ManagerStrings.supportProofRequiredHint,
+                            style: TextStyle(
+                              fontFamily: ManagerFontFamily.fontFamily,
+                              fontSize: 12,
+                              color: const Color(0xFF5F6E68),
+                            ),
+                          ),
+                          const SizedBox(height: 10),
+                          ModernActionButton(
+                            label: controller.supportProofUrl == null
+                                ? ManagerStrings.uploadSupportProof
+                                : ManagerStrings.proofUploaded,
+                            icon: controller.supportProofUrl == null
+                                ? Icons.upload_file_rounded
+                                : Icons.check_circle_rounded,
+                            enabled: !controller.isUploadingSupportProof &&
+                                !controller.isSubmitting,
+                            onPressed: controller.pickSupportProof,
+                          ),
+                          if (controller.isUploadingSupportProof) ...[
+                            const SizedBox(height: 8),
+                            const LinearProgressIndicator(minHeight: 3),
+                          ],
+                        ],
+                      ),
+                    ),
+                  ],
+                  const SizedBox(height: 18),
+                  _sectionLabel(
                     Icons.notifications_none_rounded,
                     ManagerStrings.reminderMeBefore,
                   ),
