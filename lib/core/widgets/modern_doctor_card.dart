@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tender/core/resources/manager_fonts.dart';
@@ -7,6 +7,7 @@ import 'package:tender/core/resources/manager_strings.dart';
 import 'package:tender/core/widgets/glass_card.dart';
 import 'package:tender/core/widgets/home_doctor_art.dart';
 import 'package:tender/core/widgets/modern_action_button.dart';
+import 'package:tender/core/widgets/supported_ribbon_badge.dart';
 import 'package:tender/features/favorites/presentation/controller/favorites_controller.dart';
 
 class ModernDoctorCard extends StatelessWidget {
@@ -21,6 +22,8 @@ class ModernDoctorCard extends StatelessWidget {
     this.onBookNow,
     this.onChat,
     this.compact = false,
+    this.hasSupportedConsultations = false,
+    this.supportStatus,
   });
 
   final int doctorId;
@@ -32,18 +35,26 @@ class ModernDoctorCard extends StatelessWidget {
   final VoidCallback? onBookNow;
   final VoidCallback? onChat;
   final bool compact;
+  final bool hasSupportedConsultations;
+  /// Optional status field; ribbon shows when supported (same as before).
+  final String? supportStatus;
 
   @override
   Widget build(BuildContext context) {
     final double photoSize = compact ? 82 : 96;
+    final bool showSupportedRibbon =
+        hasSupportedConsultations || supportStatus == 'approved';
 
-    return GlassCard(
-      margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
-      padding: const EdgeInsets.all(14),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        mainAxisSize: MainAxisSize.min,
-        children: [
+    return Stack(
+      clipBehavior: Clip.none,
+      children: [
+        GlassCard(
+          margin: const EdgeInsets.symmetric(horizontal: 20, vertical: 6),
+          padding: const EdgeInsets.all(14),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
           Row(
             children: [
               ClipRRect(
@@ -87,7 +98,7 @@ class ModernDoctorCard extends StatelessWidget {
                       children: [
                         Expanded(
                           child: Text(
-                            name.isEmpty ? '—' : name,
+                            name.isEmpty ? 'â€”' : name,
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(
@@ -113,7 +124,7 @@ class ModernDoctorCard extends StatelessWidget {
                         borderRadius: BorderRadius.circular(999),
                       ),
                       child: Text(
-                        specialty.isEmpty ? '—' : specialty,
+                        specialty.isEmpty ? 'â€”' : specialty,
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(
@@ -175,7 +186,17 @@ class ModernDoctorCard extends StatelessWidget {
             ),
           ],
         ],
+        ),
       ),
+        if (showSupportedRibbon)
+          PositionedDirectional(
+            top: 10,
+            end: 24,
+            child: SupportedRibbonBadge(
+              label: ManagerStrings.supportedBadge.toUpperCase(),
+            ),
+          ),
+      ],
     );
   }
 

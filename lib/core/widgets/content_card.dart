@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tender/core/resources/manager_fonts.dart';
+import 'package:tender/core/resources/manager_width.dart';
+import 'package:tender/core/resources/manager_height.dart';
 import 'package:tender/core/resources/manager_icons.dart';
 import 'package:tender/core/resources/manager_images.dart';
 import 'package:tender/core/widgets/home_doctor_art.dart';
 import 'package:tender/core/resources/manager_strings.dart';
+import 'package:tender/core/widgets/supported_ribbon_badge.dart';
 
 import '../../features/favorites/presentation/controller/favorites_controller.dart';
 
@@ -89,11 +92,12 @@ Widget contentCard({
                               ),
                       ),
                       if (hasSupportedConsultations)
-                        Positioned(
-                          bottom: 8,
-                          left: isRtl ? null : 8,
-                          right: isRtl ? 8 : null,
-                          child: _SupportedBadge(),
+                        PositionedDirectional(
+                          top: ManagerHeight.h8,
+                          end: ManagerWidth.w8,
+                          child: SupportedRibbonBadge(
+                            label: ManagerStrings.supportedBadge.toUpperCase(),
+                          ),
                         ),
                       if (doctorId != null)
                         Positioned(
@@ -272,36 +276,6 @@ class _FavoriteButton extends StatelessWidget {
           ),
         );
       },
-    );
-  }
-}
-
-class _SupportedBadge extends StatelessWidget {
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
-      decoration: BoxDecoration(
-        color: const Color(0xFFEAF7F0),
-        borderRadius: BorderRadius.circular(999),
-        border: Border.all(color: const Color(0xFFBFE6D1)),
-      ),
-      child: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          const Icon(Icons.volunteer_activism_rounded, size: 11, color: Color(0xFF168A57)),
-          const SizedBox(width: 4),
-          Text(
-            ManagerStrings.supportedBadge,
-            style: TextStyle(
-              fontFamily: ManagerFontFamily.fontFamily,
-              fontSize: 10.5,
-              fontWeight: FontWeight.w700,
-              color: const Color(0xFF168A57),
-            ),
-          ),
-        ],
-      ),
     );
   }
 }
