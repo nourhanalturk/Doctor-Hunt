@@ -4,15 +4,15 @@ import '../response/home_data_response.dart';
 
 extension HomeMapper on HomeResponse {
   HomeModel toDomain() => HomeModel(
-    id: id,
-    createdAt: createdAt,
-    section: section,
-    name: name.onNull(),
-    image: image.onNull(),
-    isLive: isLive.onNull(),
-    specialty: specialty.onNull(),
-    rating: rating.onNull(),
-    coastPerHour: coastPerHour.onNull(),
-    hasSupportedConsultations: hasSupportedConsultations ?? false,
-  );
+        id: id,
+        createdAt: createdAt,
+        section: section,
+        name: name.onNull(),
+        image: image.onNull(),
+        isLive: isLive.onNull(),
+        specialty: specialty.onNull(),
+        rating: rating.onNull(),
+        coastPerHour: coastPerHour.onNull(),
+        hasSupportedConsultations: hasSupportedConsultations ?? false,
+      );
 }

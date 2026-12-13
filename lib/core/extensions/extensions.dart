@@ -117,6 +117,19 @@ extension StringExtension on String {
     }
     return this[0].toUpperCase() + substring(1);
   }
+
+  /// Normalizes Arabic/Latin text for tolerant search matching.
+  String normalizeForSearch() {
+    return toLowerCase()
+        .trim()
+        .replaceAll('أ', 'ا')
+        .replaceAll('إ', 'ا')
+        .replaceAll('آ', 'ا')
+        .replaceAll('ى', 'ي')
+        .replaceAll('ة', 'ه')
+        .replaceAll('ؤ', 'و')
+        .replaceAll('ئ', 'ي');
+  }
 }
 
 /// On Null Bool to handle the null safety for bool from env(UnKnownType)

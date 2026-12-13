@@ -95,9 +95,11 @@ initHome() {
   disposeChats();
   disposeBooking();
   disposeDoctorAppointments();
-  disposeProfileRecordsInfo();
+  initPatientRecordsData();
   if (!Get.isRegistered<HomeController>()) {
     Get.put<HomeController>(HomeController());
+  } else {
+    Get.find<HomeController>().loadPatientConditionPreferences();
   }
 }
 

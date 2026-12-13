@@ -22,7 +22,7 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
         .select()
         .order(SupabaseFieldsConstants.createdAt, ascending: false);
 
-    final supportedDoctorIds = await _getSupportedDoctorIds();
+    final availability = await _getDoctorAvailabilitySignals();
 
     return response.map((json) {
       final map = Map<String, dynamic>.from(json as Map);
@@ -30,16 +30,26 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
       final doctorId = id is num ? id.toInt() : int.tryParse('$id');
       final hasSupportedFromData =
           map[SupabaseFieldsConstants.hasSupportedConsultations] == true;
-      final hasSupportedAutomatically =
-          doctorId != null && supportedDoctorIds.contains(doctorId);
+      final signals = doctorId == null ? null : availability[doctorId];
+      final hasSupportedAutomatically = signals?.hasSupported ?? false;
+      final hasUpcomingAvailability = signals?.hasUpcoming ?? false;
       map[SupabaseFieldsConstants.hasSupportedConsultations] =
           hasSupportedFromData || hasSupportedAutomatically;
+      map['has_upcoming_availability'] = hasUpcomingAvailability;
       return HomeResponse.fromJson(map);
     }).toList();
   }
 
-  Future<Set<int>> _getSupportedDoctorIds() async {
-    final Set<int> ids = <int>{};
+  Future<Map<int, _DoctorAvailabilitySignals>>
+      _getDoctorAvailabilitySignals() async {
+    final Map<int, _DoctorAvailabilitySignals> result =
+        <int, _DoctorAvailabilitySignals>{};
+
+    void mark(int doctorId, {bool supported = false, bool upcoming = false}) {
+      final current = result[doctorId] ?? const _DoctorAvailabilitySignals();
+      result[doctorId] =
+          current.merge(supported: supported, upcoming: upcoming);
+    }
 
     try {
       final allocations = await client
@@ -57,13 +67,14 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
 
         final allocatedHours = (map['allocated_hours'] as num?)?.toInt() ?? 0;
         final usedHours = (map['used_hours'] as num?)?.toInt() ?? 0;
-        final allocatedAmount = (map['allocated_amount'] as num?)?.toDouble() ?? 0;
+        final allocatedAmount =
+            (map['allocated_amount'] as num?)?.toDouble() ?? 0;
         final usedAmount = (map['used_amount'] as num?)?.toDouble() ?? 0;
         final hasRemainingCapacity =
             allocatedHours > usedHours || allocatedAmount > usedAmount;
 
         if (hasRemainingCapacity) {
-          ids.add(doctorId);
+          mark(doctorId, supported: true);
         }
       }
     } catch (_) {
@@ -76,24 +87,29 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
           .from(SupabaseTableConstants.availableTimes)
           .select(
             '${SupabaseFieldsConstants.doctorId}, '
+            '${SupabaseFieldsConstants.availableTime}, '
             '${SupabaseFieldsConstants.supportedAvailableTime}',
           )
           .gte(SupabaseFieldsConstants.availableDate, today);
 
       for (final row in times) {
         final map = row as Map;
-        final supported = map[SupabaseFieldsConstants.supportedAvailableTime];
-        final hasSupportedTimes = supported is List && supported.isNotEmpty;
-        if (!hasSupportedTimes) continue;
         final value = map[SupabaseFieldsConstants.doctorId];
         final doctorId = value is num ? value.toInt() : int.tryParse('$value');
-        if (doctorId != null) ids.add(doctorId);
+        if (doctorId == null) continue;
+
+        final supported = map[SupabaseFieldsConstants.supportedAvailableTime];
+        final normal = map[SupabaseFieldsConstants.availableTime];
+        final hasSupportedTimes = supported is List && supported.isNotEmpty;
+        final hasNormalTimes = normal is List && normal.isNotEmpty;
+        if (hasSupportedTimes) mark(doctorId, supported: true, upcoming: true);
+        if (hasNormalTimes) mark(doctorId, upcoming: true);
       }
     } catch (_) {
       // Fail-soft: if supported slots cannot be read, keep existing home behavior.
     }
 
-    return ids;
+    return result;
   }
 
   @override
@@ -110,5 +126,25 @@ class HomeRemoteDataSourceImpl implements HomeRemoteDataSource {
         .maybeSingle();
 
     return response?[SupabaseFieldsConstants.fullName] as String?;
+  }
+}
+
+class _DoctorAvailabilitySignals {
+  const _DoctorAvailabilitySignals({
+    this.hasSupported = false,
+    this.hasUpcoming = false,
+  });
+
+  final bool hasSupported;
+  final bool hasUpcoming;
+
+  _DoctorAvailabilitySignals merge({
+    bool supported = false,
+    bool upcoming = false,
+  }) {
+    return _DoctorAvailabilitySignals(
+      hasSupported: hasSupported || supported,
+      hasUpcoming: hasUpcoming || upcoming,
+    );
   }
 }

@@ -288,5 +288,7 @@
   "recordFieldsRequired": "Please add the disease name and report date",
   "clearSearch": "Clear search",
   "supportedDoctors": "Supported consultation doctors",
-  "supportedBadge": "Supported"
+  "supportedBadge": "Supported",
+  "recommendationsForYou": "Recommended for you",
+  "topRated": "Top rated"
 }
