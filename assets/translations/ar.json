@@ -288,5 +288,7 @@
   "supportProofRequired": "يرجى رفع وثيقة الإثبات قبل حجز ساعة مدعومة",
   "supportedAppointments": "المواعيد المدعومة",
   "supportedDoctors": "أطباء بقدّمون استشارات مدعومة",
-  "supportedBadge": "مدعوم"
+  "supportedBadge": "مدعوم",
+  "recommendationsForYou": "توصيات لك",
+  "topRated": "الأعلى تقييماً"
 }

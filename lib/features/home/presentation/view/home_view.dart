@@ -9,8 +9,15 @@ import 'package:tender/core/widgets/home_care_header.dart';
 import 'package:tender/core/widgets/home_search_panel.dart';
 import 'package:tender/core/widgets/home_section_header.dart';
 import 'package:tender/core/widgets/main_background.dart';
+import 'package:tender/core/resources/manager_font_size.dart';
+import 'package:tender/core/resources/manager_height.dart';
+import 'package:tender/core/resources/manager_icons.dart';
+import 'package:tender/core/resources/manager_images.dart';
+import 'package:tender/core/resources/manager_radius.dart';
+import 'package:tender/core/resources/manager_width.dart';
 import 'package:tender/features/home/domain/model/home_data_model.dart';
 import 'package:tender/features/home/presentation/controller/home_controller.dart';
+import 'package:tender/core/widgets/recommended_doctor_avatar.dart';
 
 import '../../../../core/resources/manager_colors.dart';
 
@@ -103,13 +110,41 @@ class _HomeSections extends StatelessWidget {
       ])
         if (d.hasSupportedConsultations) d.id: d,
     }.values.toList();
+    final List<HomeModel> recommendedDoctors = controller.recommendedDoctors();
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
+        if (recommendedDoctors.isNotEmpty) ...[
+          HomeSectionHeader(
+            title: ManagerStrings.recommendationsForYou,
+            topPadding: 44,
+            titleFontSize: 20,
+            actionFontSize: 13.5,
+          ),
+          SizedBox(
+            height: ManagerHeight.h140,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: EdgeInsetsDirectional.only(
+                start: ManagerWidth.w20,
+                end: ManagerWidth.w20,
+              ),
+              itemCount: recommendedDoctors.length,
+              separatorBuilder: (_, __) => SizedBox(width: ManagerWidth.w16),
+              itemBuilder: (context, index) {
+                final HomeModel model = recommendedDoctors[index];
+                return RecommendedDoctorAvatar(
+                  model: model,
+                  onTap: () => controller.navigateToDoctorDetails(model.id),
+                );
+              },
+            ),
+          ),
+        ],
         HomeSectionHeader(
           title: ManagerStrings.popularDoctors,
-          topPadding: 44,
+          topPadding: recommendedDoctors.isNotEmpty ? 28 : 44,
           titleFontSize: 20,
           actionFontSize: 13.5,
         ),

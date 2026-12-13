@@ -10,8 +10,6 @@ class ManagerStrings {
   static String get myChats => tr('myChats');
   static String get noChatsYet => tr('noChatsYet');
 
-
-
   static String get skip => tr('skip');
   static String get live => tr('live');
 
@@ -469,12 +467,15 @@ class ManagerStrings {
   static String get appointmentBookedByYou => tr('appointmentBookedByYou');
   static String get noImageAttached => tr('noImageAttached');
   static String get areYouSureToLogOut => tr('areYouSureToLogOut');
-  static String get newFullBodyHealthCheckupsAreAvailable => tr('newFullBodyHealthCheckupsAreAvailable');
+  static String get newFullBodyHealthCheckupsAreAvailable =>
+      tr('newFullBodyHealthCheckupsAreAvailable');
   static String get checkItNow => tr('checkItNow');
   static String get myProfile => tr('myProfile');
-  static String get doctorHuntAppsPrivacyAndPolicy => tr('doctorHuntAppsPrivacyAndPolicy');
+  static String get doctorHuntAppsPrivacyAndPolicy =>
+      tr('doctorHuntAppsPrivacyAndPolicy');
   static String get updatedSuccessfully => tr('updatedSuccessfully');
-  static String get hereWhereYouCanSeeAllYourBookingAppointments => tr('hereWhereYouCanSeeAllYourBookingAppointments');
+  static String get hereWhereYouCanSeeAllYourBookingAppointments =>
+      tr('hereWhereYouCanSeeAllYourBookingAppointments');
   static String get profileInfo => tr('profileInfo');
   static String get patientRecords => tr('patientRecords');
   static String get appointmentPending => tr('appointmentPending');
@@ -492,6 +493,8 @@ class ManagerStrings {
   static String get supportedDoctors => tr('supportedDoctors');
 
   static String get supportedBadge => tr('supportedBadge');
+  static String get recommendationsForYou => tr('recommendationsForYou');
+  static String get topRated => tr('topRated');
   static String get chatWithYourDoctorsHere => tr('chatWithYourDoctorsHere');
   static String get myAppointments => tr('myAppointments');
 
@@ -536,6 +539,145 @@ class ManagerStrings {
   static String get proofUploaded => tr('proofUploaded');
 
   static String get supportProofRequired => tr('supportProofRequired');
+  static const List<String> searchSupportedKeywords = <String>[
+    'free',
+    'supported',
+    'sponsored',
+    'charity',
+    'charitable',
+    'مجاني',
+    'مجانية',
+    'مدعوم',
+    'مدعومة',
+  ];
+  static const List<String> searchPaidKeywords = <String>[
+    'paid',
+    'مدفوع',
+    'مدفوعة',
+  ];
+  static const List<String> searchGeneralKeywords = <String>[
+    'general',
+    'عام',
+    'عامة',
+    'عامه',
+  ];
+
+  /// Cross-language specialty aliases used by home search.
+  /// Add new specialty synonyms here (Arabic/English) when needed.
+  static const Map<String, List<String>> searchSpecialtyAliases =
+      <String, List<String>>{
+    'general': <String>['general', 'عام', 'عامة', 'عامه'],
+    'dentist': <String>[
+      'dentist',
+      'dental',
+      'dentistry',
+      'teeth',
+      'tooth',
+      'اسنان',
+      'أسنان',
+      'سن',
+      'طب اسنان',
+      'طب أسنان',
+    ],
+    'cardiology': <String>[
+      'cardio',
+      'cardiology',
+      'heart',
+      'قلب',
+      'قلبيه',
+      'قلبية',
+      'طب قلب',
+    ],
+    'ophthalmology': <String>[
+      'eye',
+      'eyes',
+      'ophthalmology',
+      'ophthalmologist',
+      'عيون',
+      'عين',
+      'نظارات',
+      'طب عيون',
+    ],
+    'dermatology': <String>[
+      'skin',
+      'dermatology',
+      'dermatologist',
+      'جلدية',
+      'جلديه',
+      'جلد',
+      'بشرة',
+    ],
+    'pediatrics': <String>[
+      'pediatric',
+      'pediatrics',
+      'children',
+      'child',
+      'kids',
+      'اطفال',
+      'أطفال',
+      'طفل',
+    ],
+    'orthopedics': <String>[
+      'orthopedic',
+      'orthopedics',
+      'ortho',
+      'bone',
+      'bones',
+      'عظام',
+      'عظم',
+      'مفاصل',
+    ],
+    'neurology': <String>[
+      'neurology',
+      'neurologist',
+      'neuro',
+      'brain',
+      'اعصاب',
+      'أعصاب',
+      'مخ',
+      'اعصاب ومخ',
+    ],
+    'gynecology': <String>[
+      'gynecology',
+      'obgyn',
+      'gyn',
+      'women',
+      'نساء',
+      'نسائية',
+      'نسائيه',
+      'ولادة',
+    ],
+    'internal': <String>[
+      'internal',
+      'internal medicine',
+      'باطنة',
+      'باطني',
+      'باطنيه',
+      'باطنية',
+    ],
+    'ent': <String>[
+      'ent',
+      'ear',
+      'nose',
+      'throat',
+      'انف واذن وحنجرة',
+      'أنف وأذن وحنجرة',
+      'انف',
+      'أنف',
+      'اذن',
+      'أذن',
+      'حنجرة',
+    ],
+    'psychiatry': <String>[
+      'psychiatry',
+      'psychiatrist',
+      'psychology',
+      'psychologist',
+      'نفسية',
+      'نفسي',
+      'نفسيه',
+    ],
+  };
   static String get patientNameRequired => tr('patientNameRequired');
   static String get contactNumberRequired => tr('contactNumberRequired');
   static String get invalidContactNumber => tr('invalidContactNumber');
@@ -552,11 +694,8 @@ class ManagerStrings {
   static String get noRecordsYet => tr('noRecordsYet');
   static String get tapRecordHint => tr('tapRecordHint');
 
-
-
-
-
-  static const String unauthorized = 'You are not authorized to perform this action.';
+  static const String unauthorized =
+      'You are not authorized to perform this action.';
   static const String uploadFailed = 'Image upload failed.';
   static const String payloadTooLarge = 'The file is too large to upload.';
   static const String bucketNotFound = 'Storage bucket not found.';
