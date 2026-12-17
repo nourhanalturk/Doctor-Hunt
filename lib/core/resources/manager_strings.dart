@@ -479,6 +479,7 @@ class ManagerStrings {
   static String get profileInfo => tr('profileInfo');
   static String get patientRecords => tr('patientRecords');
   static String get appointmentPending => tr('appointmentPending');
+  static String get appointmentConfirmed => tr('appointmentConfirmed');
 
   static String get supportPending => tr('supportPending');
 

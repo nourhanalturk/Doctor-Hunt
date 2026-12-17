@@ -223,6 +223,7 @@
   "profileInfo": "Profile Information",
   "patientRecords": "Patient Records",
   "appointmentPending": "Pending",
+  "appointmentConfirmed": "Confirmed",
   "supportPending": "Support pending",
   "supportApproved": "Support approved",
   "supportRejected": "Support rejected",

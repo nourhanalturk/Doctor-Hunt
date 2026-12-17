@@ -175,6 +175,9 @@ class BookingsController extends GetxController {
     if (normalized == statusCancelled || normalized == statusCanceled) {
       return ManagerStrings.cancel;
     }
+    if (normalized == statusConfirmed) {
+      return ManagerStrings.appointmentConfirmed;
+    }
     return ManagerStrings.appointmentPending;
   }
 

@@ -219,6 +219,7 @@
   "appointmentBookedByYou": "موعد حجزته أنت",
   "patientRecords": "السجلات الطبية",
   "appointmentPending": "قيد الانتظار",
+  "appointmentConfirmed": "مؤكد",
   "supportPending": "الدعم قيد المراجعة",
   "supportApproved": "تمت الموافقة على الدعم",
   "supportRejected": "تم رفض الدعم",
