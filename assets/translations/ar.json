@@ -290,5 +290,17 @@
   "supportedDoctors": "أطباء بقدّمون استشارات مدعومة",
   "supportedBadge": "مدعوم",
   "recommendationsForYou": "توصيات لك",
-  "topRated": "الأعلى تقييماً"
+  "topRated": "الأعلى تقييماً",
+  "completedConsultations": "الاستشارات المكتملة",
+  "rateYourVisit": "قيّم تجربتك",
+  "reviewSubmitted": "تم التقييم",
+  "reviewDialogTitle": "كيف كانت تجربتك؟",
+  "reviewDialogSubtitle": "رأيك يساعدنا على تحسين جودة الاستشارات.",
+  "reviewCommentHint": "شاركنا تجربتك (اختياري)",
+  "reviewSubmit": "إرسال التقييم",
+  "reviewThanks": "شكرًا لك! تم تسجيل تقييمك.",
+  "reviewAlreadySubmitted": "لقد قيّمت هذه الاستشارة بالفعل.",
+  "reviewOnlyForCompleted": "يمكن تقييم الاستشارات المكتملة فقط.",
+  "reviewNotAllowed": "تعذر إضافة هذا التقييم.",
+  "reviewAppointmentNotFound": "لم نجد بيانات هذه الاستشارة."
 }

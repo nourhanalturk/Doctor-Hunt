@@ -58,4 +58,9 @@ class SupabaseFieldsConstants {
   static const String usedAmount = 'used_amount';
   static const String allocatedHours = 'allocated_hours';
   static const String usedHours = 'used_hours';
+
+  // Patient feedbacks & reviews.
+  static const String appointmentId = 'appointment_id';
+  static const String rating = 'rating';
+  static const String comment = 'comment';
 }

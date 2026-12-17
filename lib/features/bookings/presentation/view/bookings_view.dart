@@ -1,7 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
+import 'package:tender/core/resources/manager_colors.dart';
+import 'package:tender/core/resources/manager_font_size.dart';
 import 'package:tender/core/resources/manager_fonts.dart';
+import 'package:tender/core/resources/manager_height.dart';
 import 'package:tender/core/resources/manager_strings.dart';
+import 'package:tender/core/resources/manager_width.dart';
 import 'package:tender/core/widgets/booking_appointment_card.dart';
 import 'package:tender/core/widgets/booking_care_header.dart';
 import 'package:tender/core/widgets/booking_empty_state.dart';
@@ -24,7 +28,7 @@ class BookingsView extends StatelessWidget {
               padding: const EdgeInsets.only(bottom: 96),
               children: [
                 BookingCareHeader(
-                  count: controller.userBookingsAppointments.length,
+                  count: controller.totalAppointmentsCount,
                 ),
                 const SizedBox(height: 34),
                 if (controller.isLoading &&
@@ -37,14 +41,12 @@ class BookingsView extends StatelessWidget {
                       ),
                     ),
                   ),
-                if (!controller.isLoading &&
-                    controller.userBookingsAppointments.isEmpty)
+                if (!controller.isLoading && !controller.hasAnyAppointments)
                   bookingEmptyState(
                     onPressed: () =>
                         Get.find<MainHomeController>().changeBottomNavIndex(0),
                   ),
-                if (!controller.isLoading &&
-                    controller.userBookingsAppointments.isNotEmpty) ...[
+                if (!controller.isLoading && controller.hasAnyAppointments) ...[
                   if (controller.normalAppointments.isNotEmpty) ...[
                     Padding(
                       padding: const EdgeInsetsDirectional.only(
@@ -121,6 +123,55 @@ class BookingsView extends StatelessWidget {
                           );
                         },
                       ),
+                    ),
+                  ],
+                  if (controller.completedAppointments.isNotEmpty) ...[
+                    Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        start: ManagerWidth.w20,
+                        end: ManagerWidth.w20,
+                        top: ManagerHeight.h8,
+                        bottom: ManagerHeight.h14,
+                      ),
+                      child: Text(
+                        ManagerStrings.completedConsultations,
+                        style: TextStyle(
+                          fontFamily: ManagerFontFamily.fontFamily,
+                          fontSize: ManagerFontSize.s18,
+                          fontWeight: FontWeight.w700,
+                          color: ManagerColors.mintInk,
+                        ),
+                      ),
+                    ),
+                    ...controller.completedAppointments.map(
+                      (model) {
+                        final bool canReview = controller.canReview(model);
+
+                        return bookingAppointmentCard(
+                          patientName: model.dependentName ?? '',
+                          imageUrl: model.dependentImageUrl,
+                          date: controller.formatDate(model.appointmentTime),
+                          time: controller.formatTime(model.appointmentTime),
+                          statusLabel: ManagerStrings.done,
+                          reviewLabel: canReview
+                              ? ManagerStrings.rateYourVisit
+                              : ManagerStrings.reviewSubmitted,
+                          onReview: canReview
+                              ? () => controller.openReviewDialog(model)
+                              : null,
+                          onDetails: () async {
+                            await controller.getDoctorName(model.doctorId);
+                            Get.dialog(
+                              appointmentDetailsDialog(
+                                doctorName: controller.doctorName,
+                                contactNumber: model.contactNumber ?? '',
+                                imagePath: model.dependentImageUrl,
+                                onPressed: () => Get.back(),
+                              ),
+                            );
+                          },
+                        );
+                      },
                     ),
                   ],
                 ],

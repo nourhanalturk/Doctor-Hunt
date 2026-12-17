@@ -495,6 +495,22 @@ class ManagerStrings {
   static String get supportedBadge => tr('supportedBadge');
   static String get recommendationsForYou => tr('recommendationsForYou');
   static String get topRated => tr('topRated');
+
+  // Patient feedbacks & reviews.
+  static String get completedConsultations => tr('completedConsultations');
+  static String get rateYourVisit => tr('rateYourVisit');
+  static String get reviewSubmitted => tr('reviewSubmitted');
+  static String get reviewDialogTitle => tr('reviewDialogTitle');
+  static String get reviewDialogSubtitle => tr('reviewDialogSubtitle');
+  static String get reviewCommentHint => tr('reviewCommentHint');
+  static String get reviewSubmit => tr('reviewSubmit');
+  static String get reviewThanks => tr('reviewThanks');
+  static String get reviewAlreadySubmitted => tr('reviewAlreadySubmitted');
+  static String get reviewOnlyForCompleted => tr('reviewOnlyForCompleted');
+  static String get reviewNotAllowed => tr('reviewNotAllowed');
+  static String get reviewAppointmentNotFound =>
+      tr('reviewAppointmentNotFound');
+
   static String get chatWithYourDoctorsHere => tr('chatWithYourDoctorsHere');
   static String get myAppointments => tr('myAppointments');
 
