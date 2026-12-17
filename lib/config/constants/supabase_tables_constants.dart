@@ -12,4 +12,7 @@ class SupabaseTableConstants {
   // Supported / charitable consultations.
   static const String supportFunds = 'support_funds';
   static const String doctorSupportAllocations = 'doctor_support_allocations';
+
+  // Patient feedbacks & reviews.
+  static const String doctorReviews = 'doctor_reviews';
 }

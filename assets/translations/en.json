@@ -290,5 +290,17 @@
   "supportedDoctors": "Supported consultation doctors",
   "supportedBadge": "Supported",
   "recommendationsForYou": "Recommended for you",
-  "topRated": "Top rated"
+  "topRated": "Top rated",
+  "completedConsultations": "Completed consultations",
+  "rateYourVisit": "Rate your visit",
+  "reviewSubmitted": "Reviewed",
+  "reviewDialogTitle": "How was your visit?",
+  "reviewDialogSubtitle": "Your feedback helps us improve consultation quality.",
+  "reviewCommentHint": "Share your experience (optional)",
+  "reviewSubmit": "Submit review",
+  "reviewThanks": "Thank you! Your feedback was saved.",
+  "reviewAlreadySubmitted": "You already reviewed this consultation.",
+  "reviewOnlyForCompleted": "Only completed consultations can be reviewed.",
+  "reviewNotAllowed": "This review could not be added.",
+  "reviewAppointmentNotFound": "We could not find this consultation."
 }

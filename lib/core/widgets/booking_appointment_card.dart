@@ -1,6 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:tender/core/resources/manager_colors.dart';
+import 'package:tender/core/resources/manager_font_size.dart';
 import 'package:tender/core/resources/manager_fonts.dart';
+import 'package:tender/core/resources/manager_height.dart';
+import 'package:tender/core/resources/manager_icon_size.dart';
+import 'package:tender/core/resources/manager_radius.dart';
 import 'package:tender/core/resources/manager_strings.dart';
+import 'package:tender/core/resources/manager_width.dart';
 
 Widget bookingAppointmentCard({
   required String patientName,
@@ -9,6 +15,8 @@ Widget bookingAppointmentCard({
   required String time,
   String? statusLabel,
   String? supportLabel,
+  String? reviewLabel,
+  VoidCallback? onReview,
   required VoidCallback onDetails,
 }) {
   return Container(
@@ -153,33 +161,77 @@ Widget bookingAppointmentCard({
                 ],
               ),
               const SizedBox(height: 12),
-              Align(
-                alignment: AlignmentDirectional.centerEnd,
-                child: TextButton.icon(
-                  onPressed: onDetails,
-                  icon: const Icon(
-                    Icons.visibility_outlined,
-                    size: 16,
-                    color: Color(0xFF168A57),
-                  ),
-                  label: Text(
-                    ManagerStrings.viewDetails,
-                    style: TextStyle(
-                      fontFamily: ManagerFontFamily.fontFamily,
-                      fontSize: 12.5,
-                      fontWeight: FontWeight.w700,
+              Row(
+                children: [
+                  if (reviewLabel != null && reviewLabel.isNotEmpty) ...[
+                    Material(
+                      color: ManagerColors.mintSurface,
+                      borderRadius: BorderRadius.circular(ManagerRadius.r999),
+                      child: InkWell(
+                        onTap: onReview,
+                        borderRadius: BorderRadius.circular(ManagerRadius.r999),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: ManagerWidth.w12,
+                            vertical: ManagerHeight.h6,
+                          ),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(
+                                onReview == null
+                                    ? Icons.check_circle_rounded
+                                    : Icons.star_rounded,
+                                size: ManagerIconSize.s16,
+                                color: onReview == null
+                                    ? ManagerColors.mutedText
+                                    : ManagerColors.mintPrimary,
+                              ),
+                              const SizedBox(width: ManagerWidth.w6),
+                              Text(
+                                reviewLabel,
+                                style: TextStyle(
+                                  fontFamily: ManagerFontFamily.fontFamily,
+                                  fontSize: ManagerFontSize.s12,
+                                  fontWeight: FontWeight.w700,
+                                  color: onReview == null
+                                      ? ManagerColors.mutedText
+                                      : ManagerColors.mintPrimary,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                  ],
+                  const Spacer(),
+                  TextButton.icon(
+                    onPressed: onDetails,
+                    icon: const Icon(
+                      Icons.visibility_outlined,
+                      size: 16,
                       color: Color(0xFF168A57),
                     ),
-                  ),
-                  style: TextButton.styleFrom(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 12,
-                      vertical: 6,
+                    label: Text(
+                      ManagerStrings.viewDetails,
+                      style: TextStyle(
+                        fontFamily: ManagerFontFamily.fontFamily,
+                        fontSize: 12.5,
+                        fontWeight: FontWeight.w700,
+                        color: Color(0xFF168A57),
+                      ),
                     ),
-                    minimumSize: Size.zero,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    style: TextButton.styleFrom(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      minimumSize: Size.zero,
+                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    ),
                   ),
-                ),
+                ],
               ),
             ],
           ),

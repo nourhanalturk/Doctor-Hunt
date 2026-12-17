@@ -4,6 +4,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 import 'package:tender/features/bookings/presentation/controller/bookings_controller.dart';
 import 'package:tender/features/chat/domain/di/di.dart';
 import '../../../home/domain/di/di.dart';
+import '../../../reviews/domain/di/di.dart';
 import '../../data/data_source/get_appointments_remote_data_source.dart';
 import '../../data/data_source/get_doctor_remote_data_source.dart';
 import '../../data/repository/get_appointments_repository.dart';
@@ -72,6 +73,7 @@ initBookings() {
   disposeHome();
   disposeChats();
   initGetAppointmentsRequest();
+  initReviewsRequest();
   if (!Get.isRegistered<BookingsController>()) {
     Get.put(BookingsController());
   }
@@ -79,6 +81,7 @@ initBookings() {
 
 disposeBooking() {
   disposeGetAppointmentsRequest();
+  disposeReviewsRequest();
   if (Get.isRegistered<BookingsController>()) {
     Get.delete<BookingsController>();
   }
